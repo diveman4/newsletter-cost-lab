@@ -252,12 +252,18 @@
         "url": "/privacy.html",
         "date": "2026-11-28",
         "by": "Claude"
+      },
+      {
+        "url": "/newsletter-pricing-data.html",
+        "date": "2026-11-29",
+        "by": "Claude"
       }
     ],
     "actions": [
       "New page /beehiiv-discount.html (queries 'beehiiv discount code' 5, 'beehiiv coupon code' 5, 'beehiiv promo code' 3 impressions; no page covered them).",
       "Title/description of /kit-pricing.html changed to include 'Plans' ('kit plans' pos 5.5, 'price of kit' pos 2.0, 0 clicks).",
-      "Title/description of /ghost-pricing.html changed to lead with 'Ghost Pro' ('ghost pro' 7 impr pos 17.6, 'ghost(pro)' pos 3.5, 'ghost subscription' pos 8.3, 0 clicks)."
+      "Title/description of /ghost-pricing.html changed to lead with 'Ghost Pro' ('ghost pro' 7 impr pos 17.6, 'ghost(pro)' pos 3.5, 'ghost subscription' pos 8.3, 0 clicks).",
+      "2026-11-29 (TA asked live): new page /newsletter-pricing-data.html (free CSV/JSON of all prices, CC BY 4.0) as a linkable resource; outreach drafts in docs/outreach-drafts.md for TA to post; both Newsletter Cost Lab scheduled tasks updated to do near-page-1 title tuning and long-tail targeting every run."
     ],
     "comparison_vs_last_week": "Impressions 7d: 43 -> 236 (28d: 54 -> 290). Clicks still 0. Avg position 48.8 -> 47.6. Indexed pages 7 -> 12 (systemeio-pricing, guide, mailerlite-vs-kit, methodology, mailerlite-vs-beehiiv newly indexed). systeme.io pricing queries appeared and lead impressions (63 across 3 variants, pos 63-70). Kit pricing page improved to avg pos 16.5 (7d)."
   },
