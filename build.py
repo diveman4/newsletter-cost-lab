@@ -294,6 +294,7 @@ def build(base):
 <li><a href="mailerlite-vs-beehiiv-cost.html">MailerLite vs beehiiv cost at every list size</a></li>
 <li><a href="kit-vs-systemeio-cost.html">Kit vs systeme.io cost for free and paid newsletters</a></li>
 <li><a href="substack-fees.html">Substack fees vs flat-price plans</a></li>
+<li><a href="newsletter-pricing-data.html">All prices as a free CSV/JSON download</a> (updated weekly)</li>
 </ul>
 <script src="assets/calc.js" defer></script>
 """
@@ -1029,6 +1030,55 @@ def build(base):
         pages.append(("hands-on-tests.html", "Newsletter Platform Hands-on Tests: Same Tasks on Every Platform",
                       "Results of running the same fixed tasks (first issue, sign-up form, inbox placement, import/export, welcome sequence) on each newsletter platform.", body, None))
 
+    # ---- open pricing dataset (CSV + JSON), a linkable resource built only from platforms.json
+    import csv, io
+    _csv = io.StringIO()
+    _w = csv.writer(_csv)
+    _w.writerow(["platform", "plan", "subscribers_up_to", "usd_per_month_billed_yearly", "usd_per_month_billed_monthly", "paid_subscriptions_on_plan", "platform_fee", "verified_on", "source"])
+    _n_rows = 0
+    for q in DATA["platforms"]:
+        fp = q["free_plan"]
+        if fp["max_subscribers"] != 0:
+            _w.writerow([q["name"], "Free", "" if fp["max_subscribers"] is None else fp["max_subscribers"], 0, 0, "yes" if fp["paid_subscriptions"] else "no", q["fee_model"]["label"], DATA["verified_on"], q["pricing_url"]])
+            _n_rows += 1
+        for pl in q["plans"]:
+            for t in pl["tiers"]:
+                _w.writerow([q["name"], pl["name"], "" if t[0] >= 10**7 else t[0], t[1], t[2], "yes" if pl["paid_subscriptions"] else "no", q["fee_model"]["label"], DATA["verified_on"], q["pricing_url"]])
+                _n_rows += 1
+    os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
+    with open(os.path.join(OUT, "data", "newsletter-platform-prices.csv"), "w", newline="") as f:
+        f.write(_csv.getvalue())
+    _sample = "".join(f"<tr><td>{html.escape(r[0])}</td><td>{html.escape(r[1])}</td><td>{html.escape(r[2])}</td><td>{html.escape(r[3])}</td><td>{html.escape(r[4])}</td></tr>"
+                      for r in list(csv.reader(io.StringIO(_csv.getvalue())))[1:9])
+    _plat_names = names_and([html.escape(q["name"]) for q in DATA["platforms"]])
+    body = f"""
+<h1>Newsletter platform pricing dataset (free CSV and JSON)</h1>
+<p class="lede">Every price this site uses, in one file: {_n_rows} rows covering {_plat_names}, by plan and subscriber count, for yearly and month-to-month billing. Each number was read from the vendor's own pricing page and last checked on <strong>{DATA['verified_on']}</strong>.</p>
+{disclosure_box('')}
+<h2>Download</h2>
+<ul>
+<li><a href="data/newsletter-platform-prices.csv" download>newsletter-platform-prices.csv</a> (one row per plan and list-size tier)</li>
+<li><a href="assets/platforms.json">platforms.json</a> (the full source data, including free-plan limits, fee models, sources and the change log)</li>
+</ul>
+<h2>What's in it</h2>
+<div class="scroll"><table class="grid-table"><thead><tr><th>platform</th><th>plan</th><th>subscribers_up_to</th><th>usd_per_month_billed_yearly</th><th>usd_per_month_billed_monthly</th></tr></thead><tbody>{_sample}</tbody></table></div>
+<p class="fine">First rows shown. Other columns: whether the plan allows paid subscriptions, the platform's fee on paid subscriptions, the date checked, and the vendor page the price came from. A tier's price applies up to that subscriber count. An empty subscribers_up_to means no cap. Prices are in US dollars, before tax.</p>
+<h2>How it's kept up to date</h2>
+<p>Prices are re-checked against each vendor's pricing page every week, and the files above are regenerated each time. Every change is listed in the <a href="changelog.html">price change log</a>. How we read the prices: <a href="methodology.html">our method</a>.</p>
+<h2>Using the data</h2>
+<p>You're welcome to use this data in articles, spreadsheets, tools or research under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>: credit {SITE_NAME} with a link to this page. Please mention the "verified on" date, because vendors change prices without notice.</p>
+<p>Spotted a wrong number? <a href="contact.html">Tell us</a> and we'll fix it and log the correction.</p>
+<p>Want the numbers for your own list? Use the <a href="index.html">cost calculator</a>.</p>
+"""
+    _ld = {"@context": "https://schema.org", "@type": "Dataset", "name": "Newsletter platform pricing dataset",
+           "description": f"Monthly prices for {', '.join(q['name'] for q in DATA['platforms'])} by plan and subscriber count, yearly and month-to-month billing, read from each vendor's pricing page.",
+           "url": base + "newsletter-pricing-data.html", "license": "https://creativecommons.org/licenses/by/4.0/",
+           "dateModified": DATA["verified_on"], "creator": {"@type": "Organization", "name": SITE_NAME},
+           "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": base + "data/newsletter-platform-prices.csv"},
+                            {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": base + "assets/platforms.json"}]}
+    pages.append(("newsletter-pricing-data.html", "Newsletter Platform Pricing Dataset (Free CSV, Updated Weekly)",
+                  f"Download every price for {', '.join(q['name'] for q in DATA['platforms'])} by plan and subscriber count as CSV or JSON. Checked against each vendor's pricing page, last on {DATA['verified_on']}. Free to reuse with credit.", body, _ld))
+
     # ---- methodology
     srcs = "".join(f"<li>{html.escape(p['name'])}: <a href='{html.escape(p['pricing_url'])}' rel='noopener' target='_blank'>{html.escape(p['pricing_url'])}</a></li>" for p in DATA["platforms"])
     body = f"""
@@ -1042,6 +1092,7 @@ def build(base):
 <li>Prices are re-checked regularly, and every change is recorded in the <a href="changelog.html">price change log</a>.</li>
 </ol>
 <p>Sources used:</p><ul>{srcs}</ul>
+<p>All the prices are available as a <a href="newsletter-pricing-data.html">free CSV and JSON download</a>.</p>
 <h2 id="lab">Fixed-task platform tests{"" if TESTS else " (coming soon)"}</h2>
 <p>Price is only half of the decision. We're preparing a repeatable test that runs the same tasks on each platform's free plan, with the same inputs, and publishes the raw results:</p>
 <ol>
@@ -1059,7 +1110,7 @@ def build(base):
     entries = "".join(f"<h2>{html.escape(e['date'])}</h2><ul>" + "".join(f"<li>{html.escape(c)}</li>" for c in e["changes"]) + "</ul>" for e in DATA.get("changelog", []))
     body = f"""
 <h1>Price change log</h1>
-<p>Every time we re-check prices, changes are recorded here, newest first.</p>
+<p>Every time we re-check prices, changes are recorded here, newest first. The current prices are also available as a <a href="newsletter-pricing-data.html">CSV/JSON download</a>.</p>
 {entries}
 """
     pages.append(("changelog.html", "Newsletter Platform Price Change Log", "A dated log of price changes we've found on newsletter platform pricing pages.", body, None))
