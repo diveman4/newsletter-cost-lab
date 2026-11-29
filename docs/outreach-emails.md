@@ -84,4 +84,4 @@ I keep a weekly-updated dataset of these if it helps: https://diveman4.github.io
 ## 送信記録
 | 日付 | 相手 | 方法 | 結果 |
 |---|---|---|---|
-|  |  |  |  |
+| 2026-11-29 | We Are Founders（Chris Kernaghan, hello@wearefounders.uk） | メール（TAさんのGmail） | 返事待ち。12/13までに返事がなければ終了 |
