@@ -219,7 +219,7 @@ def build(base):
     pages = []
     PRICING_GUIDES = [("kit-pricing.html", "Kit pricing explained"), ("beehiiv-pricing.html", "beehiiv pricing explained"),
                       ("mailerlite-pricing.html", "MailerLite pricing explained"), ("ghost-pricing.html", "Ghost(Pro) pricing explained"),
-                      ("systemeio-pricing.html", "systeme.io pricing explained")]
+                      ("systemeio-pricing.html", "systeme.io pricing explained"), ("buttondown-pricing.html", "Buttondown pricing explained")]
 
     COMPARISONS = [("kit-vs-beehiiv-cost.html", "Kit vs beehiiv"), ("mailerlite-vs-kit-cost.html", "MailerLite vs Kit"),
                    ("ghost-vs-beehiiv-cost.html", "Ghost(Pro) vs beehiiv"), ("mailerlite-vs-beehiiv-cost.html", "MailerLite vs beehiiv"),
@@ -284,10 +284,12 @@ def build(base):
 <li><a href="mailerlite-pricing.html">MailerLite pricing explained</a>: Free, Comfort and Power at every list size</li>
 <li><a href="ghost-pricing.html">Ghost(Pro) pricing explained</a>: Starter, Publisher and Business at every list size</li>
 <li><a href="systemeio-pricing.html">systeme.io pricing explained</a>: Free, Startup, Webinar and Unlimited by contact count</li>
+<li><a href="buttondown-pricing.html">Buttondown pricing explained</a>: free plan and every paid tier by subscriber count</li>
 <li><a href="cheapest-newsletter-platform-1000-subscribers.html">Cheapest newsletter platform for 1,000 subscribers</a></li>
 <li><a href="cheapest-newsletter-platform-5000-subscribers.html">Cheapest newsletter platform for 5,000 subscribers</a></li>
 <li><a href="cheapest-newsletter-platform-10000-subscribers.html">Cheapest newsletter platform for 10,000 subscribers</a></li>
 <li><a href="cheapest-newsletter-platform-25000-subscribers.html">Cheapest newsletter platform for 25,000 subscribers</a></li>
+<li><a href="cheapest-newsletter-platform-50000-subscribers.html">Cheapest newsletter platform for 50,000 subscribers</a></li>
 <li><a href="kit-vs-beehiiv-cost.html">Kit vs beehiiv cost at every list size</a></li>
 <li><a href="mailerlite-vs-kit-cost.html">MailerLite vs Kit cost at every list size</a></li>
 <li><a href="ghost-vs-beehiiv-cost.html">Ghost(Pro) vs beehiiv cost for free and paid newsletters</a></li>
@@ -741,7 +743,7 @@ def build(base):
                 best = (q, c)
         return best
 
-    def pricing_page(pid, fname, extra_note="", size_labels=None, unit="subscribers", title=None, desc=None, extra_related=""):
+    def pricing_page(pid, fname, extra_note="", size_labels=None, unit="subscribers", title=None, desc=None, extra_related="", faq=False):
         size_labels = size_labels or {}
         p = P[pid]
         fp = p["free_plan"]
@@ -794,6 +796,52 @@ def build(base):
         q_at_txt = (" With yearly billing, " + " and ".join(q_at) + ".") if q_at else ""
         answer = (f'<div class="answer"><p><strong>How much does {html.escape(p["name"])} cost?</strong> {q_free} '
                   f'Paid plans start at {money(e_y)}/month billed yearly ({money(e_m)} month to month) for up to {entry["tiers"][0][0]:,} {unit}.{q_at_txt}</p></div>')
+        # optional FAQ: plain-text answers built only from platforms.json (same text feeds FAQPage JSON-LD)
+        faq_html, faq_ld = "", None
+        if faq:
+            qa = []
+            def lbl(n):
+                return size_labels.get(n, f"{n:,}")
+            plan_bits = []
+            if fp["max_subscribers"] not in (0,):
+                plan_bits.append(f"Free: {fp['summary']}")
+            for pl in p["plans"]:
+                t0, tl = pl["tiers"][0], pl["tiers"][-1]
+                if len(pl["tiers"]) == 1:
+                    cap = f"with no {unit[:-1]} cap in our data" if t0[0] in size_labels else f"up to {lbl(t0[0])} {unit}"
+                    plan_bits.append(f"{pl['name']}: {money(t0[1])}/month billed yearly ({money(t0[2])} month to month), {cap}.")
+                else:
+                    plan_bits.append(f"{pl['name']}: from {money(t0[1])}/month billed yearly ({money(t0[2])} month to month) for up to {lbl(t0[0])} {unit}, rising to {money(tl[1])}/month billed yearly at {lbl(tl[0])} {unit}.")
+            qa.append((f"What plans does {p['name']} have, and what does each cost?", " ".join(plan_bits)))
+            size_bits = []
+            for qs in (1000, 5000, 10000):
+                cy, cm = cost(p, qs), cost(p, qs, billing="monthly")
+                if "total" in cy and "total" in cm and cy["total"] == 0 and cm["total"] == 0:
+                    size_bits.append(f"{qs:,} {unit}: $0 on the {cy['plan']} plan.")
+                elif "total" in cy and "total" in cm:
+                    size_bits.append(f"{qs:,} {unit}: {money(cy['total'])}/month billed yearly ({cy['plan']}), or {money(cm['total'])} paying month to month ({cm['plan']}).")
+            if size_bits:
+                qa.append((f"How much is {p['name']} per month for 1,000, 5,000 and 10,000 {unit}?",
+                           "Cheapest option at each size, for a free newsletter: " + " ".join(size_bits)))
+            fmax = fp["max_subscribers"]
+            if fmax:
+                ny, nm = cost(p, fmax + 1), cost(p, fmax + 1, billing="monthly")
+                if "total" in ny and "total" in nm:
+                    nxt = next(t[0] for pl in p["plans"] if pl["name"] == ny["plan"] for t in pl["tiers"] if fmax + 1 <= t[0])
+                    qa.append((f"What happens when I go over {p['name']}'s free plan limit?",
+                               f"The free plan holds up to {fmax:,} {unit}. Above that, the cheapest plan is {ny['plan']} at {money(ny['total'])}/month billed yearly ({money(nm['total'])} month to month), which covers up to {lbl(nxt)} {unit}. Smaller paid tiers exist, but they don't hold more {unit} than the free plan."
+                               if any(pl["tiers"][0][0] <= fmax for pl in p["plans"]) else
+                               f"The free plan holds up to {fmax:,} {unit}. Above that, the cheapest plan is {ny['plan']} at {money(ny['total'])}/month billed yearly ({money(nm['total'])} month to month), which covers up to {lbl(nxt)} {unit}."))
+            yr_txt = f"Yes. On the {entry['name']} plan, paying yearly costs about {save_txt} less than paying month to month, depending on list size."
+            if p.get("annual_note"):
+                yr_txt += " " + p["annual_note"]
+            qa.append((f"Is {p['name']} cheaper if I pay yearly?", yr_txt))
+            if fm["type"] != "not_compared":
+                qa.append((f"Does {p['name']} take a cut of paid newsletter revenue?", fee_txt))
+            faq_html = "<h2>" + html.escape(p["name"]) + " pricing FAQ</h2>\n" + "".join(
+                f'<h3>{html.escape(q)}</h3>\n<p>{html.escape(a)}</p>\n' for q, a in qa)
+            faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+                      "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
         body = f"""
 <h1>{html.escape(p['name'])}{html.escape(fm_name)} pricing explained: what you'll pay at every list size</h1>
 <p class="lede">{html.escape(p['name'])} prices depend on how many {unit} you have and on whether you pay yearly or monthly. This page lists every price on {html.escape(p['name'])}'s own <a href="{html.escape(p['pricing_url'])}" rel="noopener" target="_blank">pricing page</a>, checked on {DATA['verified_on']}.</p>
@@ -814,7 +862,7 @@ def build(base):
 <p>For a free newsletter on yearly billing, here is {html.escape(p['name'])}'s cheapest option next to the cheapest option on any other platform we track (Substack excluded, since it's free until you charge):</p>
 <div class="scroll"><table class="grid-table"><thead><tr><th>Subscribers</th><th>{platform_link(p)}</th><th>Cheapest elsewhere</th></tr></thead><tbody>{cmp_rows}</tbody></table></div>
 <p class="fine">Plans differ in features, so the cheapest price isn't automatically the best fit. Run your own numbers, including paid subscribers, in the <a href="index.html">cost calculator</a>.</p>
-{cta(p, DATA['verified_on'])}
+{faq_html}{cta(p, DATA['verified_on'])}
 <h2>Related</h2>
 <ul>
 {"".join(f'<li><a href="{f}">{html.escape(t)} cost compared</a></li>' for f, t in COMPARISONS if f != "substack-fees.html" and p["id"] in f.replace("-cost.html", "").split("-vs-"))}
@@ -822,6 +870,7 @@ def build(base):
 <li><a href="cheapest-newsletter-platform-5000-subscribers.html">Cheapest newsletter platform for 5,000 subscribers</a></li>
 <li><a href="cheapest-newsletter-platform-10000-subscribers.html">Cheapest newsletter platform for 10,000 subscribers</a></li>
 <li><a href="cheapest-newsletter-platform-25000-subscribers.html">Cheapest newsletter platform for 25,000 subscribers</a></li>
+<li><a href="cheapest-newsletter-platform-50000-subscribers.html">Cheapest newsletter platform for 50,000 subscribers</a></li>
 <li>Other price guides: {", ".join(f'<a href="{g}">{html.escape(t)}</a>' for g, t in PRICING_GUIDES if g != fname)}</li>
 {extra_related}<li><a href="free-plans.html">Free plans compared</a></li>
 <li><a href="changelog.html">Price change log</a></li>
@@ -829,15 +878,15 @@ def build(base):
 {test_section(p) or f"<p>We haven't run hands-on tests of {html.escape(p['name'])} yet, so this page covers published prices and limits only.</p>"}
 """
         pages.append((fname, title or f"{p['name']} Pricing {year}{fm_name}: Every Plan and List Size Explained",
-                      desc or f"{p['name']}{fm_name} pricing at every subscriber count: free plan limit, {plan_names} prices on yearly and monthly billing, and paid-newsletter fees. Verified {DATA['verified_on']}.", body, None))
+                      desc or f"{p['name']}{fm_name} pricing at every subscriber count: free plan limit, {plan_names} prices on yearly and monthly billing, and paid-newsletter fees. Verified {DATA['verified_on']}.", body, faq_ld))
 
     _yr = DATA["verified_on"][:4]
     pricing_page("kit", "kit-pricing.html",
                  title=f"Kit Pricing & Plans {_yr} (formerly ConvertKit): Free, Creator and Pro at Every List Size",
                  desc=f"What each Kit (ConvertKit) plan costs: free up to {P['kit']['free_plan']['max_subscribers']:,} subscribers, then Creator and Pro prices from {min(t[0] for pl in P['kit']['plans'] for t in pl['tiers']):,} to {max(t[0] for pl in P['kit']['plans'] for t in pl['tiers']):,} subscribers, yearly and monthly, plus Kit's paid-newsletter fee. Verified {DATA['verified_on']}.")
     pricing_page("beehiiv", "beehiiv-pricing.html",
-                 extra_related='<li><a href="beehiiv-discount.html">beehiiv discount and promo codes: what actually lowers the price</a></li>\n')
-    pricing_page("mailerlite", "mailerlite-pricing.html")
+                 extra_related='<li><a href="beehiiv-discount.html">beehiiv discount and promo codes: what actually lowers the price</a></li>\n', faq=True)
+    pricing_page("mailerlite", "mailerlite-pricing.html", faq=True)
     _g = P["ghost"]
     _g_nopaid = [pl["name"] for pl in _g["plans"] if not pl["paid_subscriptions"]]
     _g_paid = [pl["name"] for pl in _g["plans"] if pl["paid_subscriptions"]]
@@ -858,7 +907,13 @@ def build(base):
                  f"\"No limit\" is the {_s_unl} plan, which has no contact cap. "
                  "The free plan also includes funnels, courses and checkout, so you're not paying for email alone. "
                  "Payment processor fees still apply; the fee above assumes Stripe's standard US rate.",
-                 size_labels={_s_cap: "No limit"}, unit="contacts")
+                 size_labels={_s_cap: "No limit"}, unit="contacts", faq=True)
+    _bd = P["buttondown"]
+    _bd_top = max(t[0] for pl in _bd["plans"] for t in pl["tiers"])
+    pricing_page("buttondown", "buttondown-pricing.html",
+                 title=f"Buttondown Pricing {_yr}: Free Plan and Every Paid Tier by Subscriber Count",
+                 desc=f"What Buttondown costs per month: free up to {_bd['free_plan']['max_subscribers']:,} subscribers, then every tier up to {_bd_top:,} subscribers on yearly and monthly billing, with add-ons such as paid subscriptions priced separately. Verified {DATA['verified_on']}.",
+                 faq=True)
 
     # ---- beehiiv discounts (numbers from platforms.json: tiers, referral_offer, yearly_saving_claim)
     _b = P["beehiiv"]
@@ -1001,7 +1056,7 @@ def build(base):
         pages.append((f"cheapest-newsletter-platform-{S}-subscribers.html", f"Cheapest Newsletter Platform for {S:,} Subscribers (" + DATA["verified_on"][:4] + ")",
                       f"Every newsletter platform ranked by monthly cost at {S:,} subscribers, for free and paid newsletters, using prices verified " + DATA["verified_on"] + ".", body, None))
 
-    CHEAPEST_SIZES = [1000, 5000, 10000, 25000]
+    CHEAPEST_SIZES = [1000, 5000, 10000, 25000, 50000]
     cheapest_page(1000, 3000, 50, 8,
                   "1,000 subscribers is a common first-year goal, and at this size several platforms are still free.",
                   f"Free plans on beehiiv (up to {P['beehiiv']['free_plan']['max_subscribers']:,}) and systeme.io (up to {P['systemeio']['free_plan']['max_subscribers']:,}) stop before that, while Kit's goes to {P['kit']['free_plan']['max_subscribers']:,}, so check where you expect to be in a year.")
@@ -1015,6 +1070,11 @@ def build(base):
     cheapest_page(25000, 30000, 1250, 8,
                   "25,000 subscribers is well past every capped free plan, so here the monthly bill depends entirely on each platform's paid tiers.",
                   f"systeme.io {_s_unl} has no contact cap in our data, so its price stays the same as you grow; the other platforms step up in tiers.")
+    _r50 = rank_rows(50000, include_substack=False)
+    _gap50 = _r50[-1][1]["total"] - _r50[0][1]["total"]
+    cheapest_page(50000, 55000, 2500, 8,
+                  f"50,000 subscribers is a large list. Every free plan with a cap is long gone, and the gap between the cheapest and the most expensive plan we track is {money(_gap50)} a month on yearly billing.",
+                  f"systeme.io {_s_unl} has no contact cap in our data, so its price doesn't change; the other platforms step up in tiers, some of them at 50,000.")
 
     # ---- hands-on test results (only when TA has written at least one results file)
     if TESTS:
