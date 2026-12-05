@@ -223,7 +223,7 @@ def build(base):
 
     COMPARISONS = [("kit-vs-beehiiv-cost.html", "Kit vs beehiiv"), ("mailerlite-vs-kit-cost.html", "MailerLite vs Kit"),
                    ("ghost-vs-beehiiv-cost.html", "Ghost(Pro) vs beehiiv"), ("mailerlite-vs-beehiiv-cost.html", "MailerLite vs beehiiv"),
-                   ("kit-vs-systemeio-cost.html", "Kit vs systeme.io"),
+                   ("kit-vs-systemeio-cost.html", "Kit vs systeme.io"), ("substack-vs-beehiiv-cost.html", "Substack vs beehiiv"),
                    ("substack-fees.html", "Substack vs beehiiv and Ghost (fees)")]
 
 
@@ -295,6 +295,7 @@ def build(base):
 <li><a href="ghost-vs-beehiiv-cost.html">Ghost(Pro) vs beehiiv cost for free and paid newsletters</a></li>
 <li><a href="mailerlite-vs-beehiiv-cost.html">MailerLite vs beehiiv cost at every list size</a></li>
 <li><a href="kit-vs-systemeio-cost.html">Kit vs systeme.io cost for free and paid newsletters</a></li>
+<li><a href="substack-vs-beehiiv-cost.html">Substack vs beehiiv cost for free and paid newsletters</a></li>
 <li><a href="substack-fees.html">Substack fees vs flat-price plans</a></li>
 <li><a href="newsletter-pricing-data.html">All prices as a free CSV/JSON download</a> (updated weekly)</li>
 </ul>
@@ -360,6 +361,7 @@ def build(base):
 <h2>How to read this</h2>
 <p>The rule of thumb: Substack's cut overtakes a flat plan once 10% of your paid revenue is bigger than that plan's monthly price. At $8 per reader, every 10 paid subscribers adds $8 a month to Substack's take. A $49 plan is overtaken at around 62 paid readers.</p>
 <p>Price isn't the only factor. Substack's network can bring readers, and moving paid subscribers off a platform later can mean asking them to re-subscribe. If you expect to charge readers within a year, run your own numbers in the <a href="index.html">calculator</a> before you start.</p>
+<p>Only weighing Substack against beehiiv? See <a href="substack-vs-beehiiv-cost.html">Substack vs beehiiv cost</a>, with break-even points at $5, $8 and $10 a month for every beehiiv Lite tier.</p>
 """
     pages.append(("substack-fees.html", "Substack Fees vs beehiiv and Ghost: Break-even Calculator",
                   "When does Substack's 10% cut cost more than a flat beehiiv or Ghost plan? Break-even points by list size, using prices verified " + DATA["verified_on"] + ".", body, None))
@@ -528,6 +530,34 @@ def build(base):
         above_txt = (f"<li><strong>Above {kit_free:,} subscribers</strong> both are paid and, with yearly billing, the prices are close (at most {money(gap)} a month apart in our table). "
                      f"The cheaper one switches with each vendor's price tiers (yearly billing; see the month-to-month table too): MailerLite at {_and(f'{s:,}' for s in ml_wins) or 'none'}; "
                      f"Kit at {_and(f'{s:,}' for s in kit_wins) or 'none'} subscribers.</li>")
+    # FAQ answering the comparison queries people search ("mailerlite vs convertkit", "is mailerlite cheaper than kit"); text also feeds FAQPage JSON-LD
+    _ml_free = ml["free_plan"]["max_subscribers"]
+    _kc = next(pl for pl in kit["plans"] if pl["name"] == "Creator")
+    def _save_range(pl):
+        sv = [round((1 - t[1] / t[2]) * 100) for t in pl["tiers"] if t[2]]
+        return f"{min(sv)}%" if min(sv) == max(sv) else f"{min(sv)}-{max(sv)}%"
+    _mk_sizes_q = [s for s in (1000, 5000, 10000) if s in mk_sizes or ("total" in cost(ml, s) and "total" in cost(kit, s))]
+    _mk_at = []
+    for s in _mk_sizes_q:
+        a, b = cost(ml, s), cost(kit, s)
+        am, bm = cost(ml, s, billing="monthly"), cost(kit, s, billing="monthly")
+        _mk_at.append(f"{s:,} subscribers: MailerLite {money(a['total'])}/month billed yearly ({money(am['total'])} month to month, {a['plan']}); Kit {money(b['total'])} ({money(bm['total'])} month to month, {b['plan']}).")
+    mk_qa = [
+        ("Is MailerLite cheaper than Kit (ConvertKit)?",
+         f"It depends on list size. Up to {_ml_free:,} subscribers both are free. From {_ml_free + 1:,} to {kit_free:,}, Kit's free plan still covers the list while MailerLite's cheapest paid plan, {ml_first['name']}, starts at {money(ml_first['tiers'][0][1])}/month billed yearly. "
+         + (f"Above {kit_free:,}, both are paid and the cheaper one changes with each vendor's tiers: with yearly billing, MailerLite is cheaper at {_and(f'{s:,}' for s in ml_wins) or 'none of our sizes'} and Kit at {_and(f'{s:,}' for s in kit_wins) or 'none of our sizes'} subscribers." if above else "")),
+        ("How much do MailerLite and Kit cost for 1,000, 5,000 and 10,000 subscribers?",
+         "Cheapest option for a free newsletter at each size. " + " ".join(_mk_at)),
+        ("Which free plan is bigger, MailerLite or Kit?",
+         f"Kit's. Kit: {kit['free_plan']['summary']} MailerLite: {ml['free_plan']['summary']}"),
+        ("How much do I save paying yearly on MailerLite and Kit?",
+         f"On MailerLite {ml_first['name']}, yearly billing costs about {_save_range(ml_first)} less than month to month. On Kit {_kc['name']}, about {_save_range(_kc)} less, depending on list size."),
+        ("Can I run a paid newsletter on MailerLite or Kit?",
+         f"Kit allows paid subscriptions on every plan, including Free, and charges {kfm['pct']}% + ${kfm['fixed']:.2f} per transaction. MailerLite's paid-newsletter costs aren't in our data yet, so this page compares free newsletters only."),
+    ]
+    mk_faq_html = "<h2>MailerLite vs Kit pricing FAQ</h2>\n" + "".join(f"<h3>{html.escape(q)}</h3>\n<p>{html.escape(a)}</p>\n" for q, a in mk_qa)
+    mk_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in mk_qa]}
     body = f"""
 <h1>MailerLite vs Kit: what each costs at every list size</h1>
 <p class="lede">MailerLite and Kit (formerly ConvertKit) are both email tools many people start a newsletter with. This page puts their published prices side by side from {mk_sizes[0]:,} to {mk_sizes[-1]:,} subscribers, using each vendor's own pricing page, checked on {DATA['verified_on']}.</p>
@@ -559,14 +589,15 @@ def build(base):
 <li>Kit sometimes runs a first-year discount on Pro. The tables use the standard price.</li>
 <li>Prices change from time to time. Every change we find goes in the <a href="changelog.html">price change log</a>.</li>
 </ul>
+{mk_faq_html}
 <p>More detail: <a href="mailerlite-pricing.html">MailerLite pricing</a>, <a href="kit-pricing.html">Kit pricing</a>, <a href="kit-vs-beehiiv-cost.html">Kit vs beehiiv</a>, <a href="mailerlite-vs-beehiiv-cost.html">MailerLite vs beehiiv</a>, or run your own numbers in the <a href="index.html">cost calculator</a>.</p>
 {hands_on_line(["mailerlite", "kit"], only=" and limits")}
 """
     pages.append(("mailerlite-vs-kit-cost.html", "MailerLite vs Kit (ConvertKit) Pricing Compared at Every List Size (" + DATA["verified_on"][:4] + ")",
-                  f"MailerLite vs Kit prices side by side from {mk_sizes[0]:,} to {mk_sizes[-1]:,} subscribers, yearly and monthly, using prices verified " + DATA["verified_on"] + ".", body, None))
+                  f"MailerLite vs Kit prices side by side from {mk_sizes[0]:,} to {mk_sizes[-1]:,} subscribers, yearly and monthly, using prices verified " + DATA["verified_on"] + ".", body, mk_ld))
 
     # ---- generic two-platform cost comparison (all numbers computed from platforms.json)
-    def pair_page(aid, bid, fname, sizes, plan_pairs, lede, extra_points, paid_share=0.05, paid_price=8, title=None, desc=None):
+    def pair_page(aid, bid, fname, sizes, plan_pairs, lede, extra_points, paid_share=0.05, paid_price=8, title=None, desc=None, extra_html="", jsonld=None):
         A, B = P[aid], P[bid]
         sizes = [s for s in sizes if "total" in cost(A, s) or "total" in cost(B, s)]
 
@@ -676,6 +707,7 @@ def build(base):
 <h2>Plan against plan, yearly billing</h2>
 <div class="scroll"><table class="grid-table"><thead><tr><th>Subscribers</th>{pp_head}</tr></thead><tbody>{pp_rows}</tbody></table></div>
 <p class="fine">{notes} Plan features differ, so compare what each plan includes on the vendor's pricing page before choosing on price.</p>
+{extra_html}
 <div class="ctas">{cta(A, DATA['verified_on'])}{cta(B, DATA['verified_on'])}</div>
 
 <h2>Related</h2>
@@ -685,7 +717,7 @@ def build(base):
         year = DATA["verified_on"][:4]
         pages.append((fname, title or f"{A['name']} vs {B['name']} Cost at Every List Size ({year})",
                       desc or f"{A['name']} vs {B['name']} prices side by side from {sizes[0]:,} to {sizes[-1]:,} subscribers, yearly and monthly, using prices verified {DATA['verified_on']}.",
-                      body, None))
+                      body, jsonld))
 
     _gh, _bh = P["ghost"], P["beehiiv"]
     _gh_paid = [pl for pl in _gh["plans"] if pl["paid_subscriptions"]]
@@ -725,6 +757,79 @@ def build(base):
                f"<strong>systeme.io yearly prices</strong> are calculated from its \"2 months free\" offer on yearly billing."],
               title="Kit vs systeme.io Cost for Free and Paid Newsletters (" + DATA["verified_on"][:4] + ")",
               desc="Kit (ConvertKit) vs systeme.io prices side by side from 1,000 to 50,000 subscribers, for free and paid newsletters, yearly and monthly, using prices verified " + DATA["verified_on"] + ".")
+
+    # ---- Substack vs beehiiv (all numbers computed from platforms.json)
+    _sb, _bb = P["substack"], P["beehiiv"]
+    _bb_lite = next(pl for pl in _bb["plans"] if pl["name"] == "Lite")
+    _bb_free = _bb["free_plan"]["max_subscribers"]
+    _cut = _sb["fee_model"]["pct"] - _bb["fee_model"]["pct"]
+    _prices = (5, 8, 10)
+
+    def _breakeven(s, price, billing="annual"):
+        """Smallest number of paying readers at which Substack costs more than beehiiv (checked with cost())."""
+        bc = cost(_bb, s, 1, price, billing=billing)
+        if "total" not in bc:
+            return None
+        n = int(bc["base"] // (price * _cut / 100)) + 1
+        while n > 1 and cost(_sb, s, n - 1, price)["total"] > cost(_bb, s, n - 1, price, billing=billing)["total"]:
+            n -= 1
+        while n <= s and not cost(_sb, s, n, price)["total"] > cost(_bb, s, n, price, billing=billing)["total"]:
+            n += 1
+        return n if n <= s else None
+
+    _sb_sizes = [t[0] for t in _bb_lite["tiers"]]
+    _be_rows = ""
+    for s in _sb_sizes:
+        bc = cost(_bb, s, 1, 8)
+        cells = ""
+        for pz in _prices:
+            n = _breakeven(s, pz)
+            cells += f"<td>{f'{n:,} paying ({n / s * 100:.1f}% of list)' if n else 'Never within this list size'}</td>"
+        nm = _breakeven(s, 8, "monthly")
+        _be_rows += f"<tr><td>{s:,}</td><td>{money(bc['base'])}<small>{html.escape(bc['plan'])}</small></td>{cells}<td>{f'{nm:,}' if nm else '–'}</td></tr>"
+    _n1k, _n10k = _breakeven(1000, 8), _breakeven(10000, 8)
+    _l1k, _l10k = cost(_bb, 1000, 1, 8)["base"], cost(_bb, 10000, 1, 8)["base"]
+    _pr = DATA["processing"]
+    _bb_over = cost(_bb, _bb_free + 1)
+    _bb_over_cap = next(t[0] for pl in _bb["plans"] if pl["name"] == _bb_over["plan"] for t in pl["tiers"] if _bb_free + 1 <= t[0])
+    _sb_qa = [
+        ("Is Substack cheaper than beehiiv?",
+         f"For a free newsletter, Substack is $0 at any list size; beehiiv is $0 up to {_bb_free:,} subscribers, and just above that its cheapest option is {_bb_over['plan']} at {money(_bb_over['total'])}/month billed yearly (up to {_bb_over_cap:,} subscribers). "
+         f"For a paid newsletter, Substack keeps {_sb['fee_model']['pct']:g}% of paid-subscription revenue while beehiiv takes {_bb['fee_model']['pct']:g}% but needs a paid plan. "
+         f"At $8 a month per reader, Substack becomes the more expensive option at {_n1k:,} paying readers on a 1,000-subscriber list and at {_n10k:,} paying readers on a 10,000-subscriber list (beehiiv {_bb_lite['name']}, yearly billing)."),
+        ("How many paid subscribers before beehiiv costs less than Substack?",
+         f"Once {_cut:g}% of your paid revenue is more than the beehiiv plan price. beehiiv {_bb_lite['name']} is {money(_l1k)}/month billed yearly up to 1,000 subscribers, so at $8 per reader that happens at {_n1k:,} paying readers. "
+         f"Up to 10,000 subscribers {_bb_lite['name']} is {money(_l10k)}/month, so the point is {_n10k:,} paying readers. The table on this page gives the numbers at $5, $8 and $10 for every {_bb_lite['name']} tier."),
+        ("Can I charge readers on beehiiv's free plan?",
+         ("Yes." if _bb["free_plan"]["paid_subscriptions"] else
+          f"No. beehiiv's free plan (up to {_bb_free:,} subscribers) doesn't include paid subscriptions. They start on {_bb_lite['name']}, from {money(_bb_lite['tiers'][0][1])}/month billed yearly ({money(_bb_lite['tiers'][0][2])} month to month).")),
+        ("Do I still pay card fees on Substack and beehiiv?",
+         f"Yes, on both. Stripe's standard {_pr['stripe_pct']}% + ${_pr['stripe_fixed']:.2f} per payment applies on each platform. Substack's {_sb['fee_model']['pct']:g}% is charged on top of that; beehiiv adds {_bb['fee_model']['pct']:g}%."),
+    ]
+    _sb_extra = f"""
+<h2>Break-even: how many paying readers before Substack costs more</h2>
+<p>Substack's {_sb['fee_model']['pct']:g}% cut grows with your revenue; beehiiv's plan price doesn't. This table shows the number of paying readers at which Substack's cut becomes bigger than the beehiiv plan you'd need (paid subscriptions need {html.escape(_bb_lite['name'])} or higher on beehiiv).</p>
+<div class="scroll"><table class="grid-table"><thead><tr><th>Subscribers up to</th><th>beehiiv plan<br><small>yearly billing</small></th><th>At $5/month</th><th>At $8/month</th><th>At $10/month</th><th>At $8, beehiiv billed monthly</th></tr></thead><tbody>{_be_rows}</tbody></table></div>
+<p class="fine">Both sides include Stripe's standard {_pr['stripe_pct']}% + ${_pr['stripe_fixed']:.2f} per payment, so the difference is Substack's {_sb['fee_model']['pct']:g}% against the beehiiv plan price. One payment per paying reader per month is assumed; yearly reader plans and taxes are ignored. Below the break-even number, Substack costs less.</p>
+<h2>Substack vs beehiiv cost FAQ</h2>
+""" + "".join(f"<h3>{html.escape(q)}</h3>\n<p>{html.escape(a)}</p>\n" for q, a in _sb_qa) + """
+<h2>What the numbers leave out</h2>
+<ul>
+<li>Substack's network and recommendations can bring readers, and that isn't priced here. Neither are the extra features on beehiiv's paid plans: compare them on each vendor's site.</li>
+<li>Moving paid subscribers between platforms later can be harder than moving a free list, so it's worth choosing with your 12-month plans in mind.</li>
+<li>For Substack against Ghost(Pro) as well, see <a href="substack-fees.html">Substack fees vs flat-price plans</a>.</li>
+</ul>
+"""
+    pair_page("substack", "beehiiv", "substack-vs-beehiiv-cost.html",
+              [1000, 2500, 5000, 10000, 25000, 50000, 100000],
+              [("beehiiv", "Lite"), ("beehiiv", "Pro")],
+              f"Substack costs nothing until you charge readers, then keeps {_sb['fee_model']['pct']:g}% of paid-subscription revenue. beehiiv is free up to {_bb_free:,} subscribers and charges a monthly plan price above that or for paid subscriptions, but takes {_bb['fee_model']['pct']:g}%. This page shows which one costs less at your list size and revenue.",
+              [f"<strong>Where the switch happens:</strong> at $8 a month per reader on beehiiv {html.escape(_bb_lite['name'])} (yearly billing), Substack costs more from {_n1k:,} paying readers on a 1,000-subscriber list and from {_n10k:,} on a 10,000-subscriber list. See the break-even table below."],
+              title="Substack vs beehiiv Cost: Free and Paid Newsletters Compared (" + DATA["verified_on"][:4] + ")",
+              desc=f"Substack's {_sb['fee_model']['pct']:g}% cut vs beehiiv's plan prices from 1,000 to 100,000 subscribers, with break-even points at $5, $8 and $10 per reader. Prices verified {DATA['verified_on']}.",
+              extra_html=_sb_extra,
+              jsonld={"@context": "https://schema.org", "@type": "FAQPage",
+                      "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _sb_qa]})
 
     # ---- single-platform pricing pages (all numbers from platforms.json)
     def tier_price(plan, s, idx):
@@ -832,12 +937,27 @@ def build(base):
                                f"The free plan holds up to {fmax:,} {unit}. Above that, the cheapest plan is {ny['plan']} at {money(ny['total'])}/month billed yearly ({money(nm['total'])} month to month), which covers up to {lbl(nxt)} {unit}. Smaller paid tiers exist, but they don't hold more {unit} than the free plan."
                                if any(pl["tiers"][0][0] <= fmax for pl in p["plans"]) else
                                f"The free plan holds up to {fmax:,} {unit}. Above that, the cheapest plan is {ny['plan']} at {money(ny['total'])}/month billed yearly ({money(nm['total'])} month to month), which covers up to {lbl(nxt)} {unit}."))
-            yr_txt = f"Yes. On the {entry['name']} plan, paying yearly costs about {save_txt} less than paying month to month, depending on list size."
+            yr_txt = f"Yes. On the {entry['name']} plan, paying yearly costs about {save_txt} less than paying month to month" + (", depending on list size." if len(entry["tiers"]) > 1 else ".")
             if p.get("annual_note"):
                 yr_txt += " " + p["annual_note"]
             qa.append((f"Is {p['name']} cheaper if I pay yearly?", yr_txt))
             if fm["type"] != "not_compared":
-                qa.append((f"Does {p['name']} take a cut of paid newsletter revenue?", fee_txt))
+                ok_plans = (["Free"] if fp["paid_subscriptions"] and fp["max_subscribers"] != 0 else []) + [pl["name"] for pl in p["plans"] if pl["paid_subscriptions"]]
+                no_plans = (["Free"] if not fp["paid_subscriptions"] and fp["max_subscribers"] != 0 else []) + [pl["name"] for pl in p["plans"] if not pl["paid_subscriptions"]]
+                cheapest_paid = cost(p, 1000, 1, 8)
+                pp_txt = f"Paid subscriptions are available on {', '.join(ok_plans[:-1]) + ' and ' + ok_plans[-1] if len(ok_plans) > 1 else ok_plans[0]}."
+                if no_plans:
+                    pp_txt += f" {' and '.join(no_plans)} {'does' if len(no_plans) == 1 else 'do'} not include them."
+                if "total" in cheapest_paid:
+                    pp_txt += (f" For a list of up to 1,000 {unit}, the cheapest way to charge readers is {cheapest_paid['plan']}"
+                               + (f" at {money(cheapest_paid['base'])}/month billed yearly." if cheapest_paid["base"] else " at $0/month."))
+                qa.append((f"Which {p['name']} plans let me charge for subscriptions?", pp_txt))
+                if fm["type"] == "own_processing":
+                    ex = 8 * fm["pct"] / 100 + fm["fixed"]
+                else:
+                    ex = 8 * (fm["pct"] + pr["stripe_pct"]) / 100 + pr["stripe_fixed"]
+                qa.append((f"Does {p['name']} take a cut of paid newsletter revenue?",
+                           fee_txt + f" Example: on one $8 monthly payment, that is about {money(ex)} in fees, so you keep about {money(8 - ex)}."))
             faq_html = "<h2>" + html.escape(p["name"]) + " pricing FAQ</h2>\n" + "".join(
                 f'<h3>{html.escape(q)}</h3>\n<p>{html.escape(a)}</p>\n' for q, a in qa)
             faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
@@ -883,8 +1003,11 @@ def build(base):
     _yr = DATA["verified_on"][:4]
     pricing_page("kit", "kit-pricing.html",
                  title=f"Kit Pricing & Plans {_yr} (formerly ConvertKit): Free, Creator and Pro at Every List Size",
-                 desc=f"What each Kit (ConvertKit) plan costs: free up to {P['kit']['free_plan']['max_subscribers']:,} subscribers, then Creator and Pro prices from {min(t[0] for pl in P['kit']['plans'] for t in pl['tiers']):,} to {max(t[0] for pl in P['kit']['plans'] for t in pl['tiers']):,} subscribers, yearly and monthly, plus Kit's paid-newsletter fee. Verified {DATA['verified_on']}.")
+                 desc=f"What each Kit (ConvertKit) plan costs: free up to {P['kit']['free_plan']['max_subscribers']:,} subscribers, then Creator and Pro prices from {min(t[0] for pl in P['kit']['plans'] for t in pl['tiers']):,} to {max(t[0] for pl in P['kit']['plans'] for t in pl['tiers']):,} subscribers, yearly and monthly, plus Kit's paid-newsletter fee. Verified {DATA['verified_on']}.", faq=True)
+    _bt = [t[0] for pl in P['beehiiv']['plans'] for t in pl['tiers']]
     pricing_page("beehiiv", "beehiiv-pricing.html",
+                 title=f"beehiiv Pricing {_yr}: Free, Lite and Pro Plans and What Each Costs by List Size",
+                 desc=f"How much beehiiv costs: free up to {P['beehiiv']['free_plan']['max_subscribers']:,} subscribers, then Lite and Pro prices from {min(_bt):,} to {max(_bt):,} subscribers on yearly and monthly billing, plus beehiiv's {P['beehiiv']['fee_model']['pct']:g}% cut on paid subscriptions. Verified {DATA['verified_on']}.",
                  extra_related='<li><a href="beehiiv-discount.html">beehiiv discount and promo codes: what actually lowers the price</a></li>\n', faq=True)
     pricing_page("mailerlite", "mailerlite-pricing.html", faq=True)
     _g = P["ghost"]
@@ -897,7 +1020,7 @@ def build(base):
                  f"Starter is listed up to {_g_start['tiers'][-1][0]:,} members only. "
                  f"Paid memberships need {' or '.join(_g_paid)}; {', '.join(_g_nopaid)} does not include them. "
                  f"Ghost's pricing page shows the Business price below {_g['plans'][-1]['tiers'][0][0]:,} members at its {_g['plans'][-1]['tiers'][0][0]:,}-member rate. "
-                 "Self-hosting Ghost is free software but you pay for and run your own server, which isn't priced here.")
+                 "Self-hosting Ghost is free software but you pay for and run your own server, which isn't priced here.", faq=True)
 
     _s = P["systemeio"]
     _s_cap = max(t[0] for pl in _s["plans"] for t in pl["tiers"])

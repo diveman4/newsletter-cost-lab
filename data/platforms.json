@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-11-28",
+  "verified_on": "2026-12-05",
   "currency": "USD",
   "notes": "Prices are the monthly amount shown on each vendor's public pricing page. 'annual' = monthly equivalent when billed yearly; 'monthly' = billed month-to-month. A tier value applies up to that subscriber count. null = not offered / not verified.",
   "processing": {
@@ -293,13 +293,13 @@
         "discount_months": 3,
         "trial_days": 14,
         "source": "https://www.beehiiv.com/partners",
-        "verified_on": "2026-11-28",
+        "verified_on": "2026-12-05",
         "note": "beehiiv's partner page does not say whether the 20% also applies to yearly billing."
       },
       "yearly_saving_claim": {
         "text": "Yearly billing saves up to 20% compared with paying month to month.",
         "source": "https://www.beehiiv.com/pricing",
-        "verified_on": "2026-11-28"
+        "verified_on": "2026-12-05"
       }
     },
     {
@@ -787,6 +787,14 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-05",
+      "changes": [
+        "Re-checked all prices; no changes. Kit, beehiiv, MailerLite, Ghost(Pro), Substack, systeme.io and Buttondown checked on yearly and month-to-month billing; free-plan limits unchanged.",
+        "Kit's temporary offer (50% off the monthly Creator plan for the first 3 months) is no longer shown on Kit's pricing page; it was never used in our tables. MailerLite still shows a 26% discount code for annual plans (not used in our tables).",
+        "beehiiv's partner offer (14-day trial and 20% off the first 3 months) and its 'yearly billing saves up to 20%' statement are unchanged. Affiliate programs re-checked (Kit, beehiiv, systeme.io): no changes."
+      ]
+    },
     {
       "date": "2026-11-28",
       "changes": [
