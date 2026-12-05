@@ -295,8 +295,14 @@
       ],
       "not_indexed_note": "Not yet in either list: free-plans, cheapest-1000/5000/10000/25000/50000, buttondown-pricing, contact (all requested 11-15 to 12-02, within 28 days)."
     },
-    "sitemap": "/sitemap.xml: still 'Couldn't fetch' (取得できませんでした), 0 discovered pages, submitted 2026/11/28, no last-read date.",
-    "indexing_requested": [],
+    "sitemap": "/sitemap.xml: still 'Couldn't fetch' (取得できませんでした), 0 discovered pages, submitted 2026/11/28, no last-read date. Live sitemap returns 200 application/xml with 31 URLs. 2026-12-05: Claude resubmitted sitemap.xml once (Search Console confirmed 'サイトマップを送信しました'). URL Inspection of the new page also shows no referring sitemap detected.",
+    "indexing_requested": [
+      {
+        "url": "/substack-vs-beehiiv-cost.html",
+        "date": "2026-12-05",
+        "by": "Claude"
+      }
+    ],
     "actions": [
       "Prices re-checked: no changes (Kit's monthly 50%-off promo no longer shown).",
       "Near page 1 (pos <=20, CTR <2%): ghost(pro) 6.5, ghostpro 9.0, ghost subscription 10.3, ghost paid 5, ghost plans 6, ghost price 9, kit rate 4, kit billing 6, how much is a kit 6, kit fees 9, kit plans 10, kit subscription 10, pricing kit 17.5, beehiiv cost 18. Kit/Ghost queries land on /kit-pricing.html and /ghost-pricing.html, whose titles changed 2026-11-28, so titles left alone this week (no two-weeks-in-a-row rewrite).",
@@ -304,7 +310,8 @@
       "Title/description of /beehiiv-pricing.html rewritten to include 'Free, Lite and Pro Plans' and 'What Each Costs' / 'How much beehiiv costs' ('beehiiv cost' pos 18, 'beehiiv pricing' 10 impr pos 33.7; title had never been changed).",
       "Added data-built pricing FAQ (+FAQPage JSON-LD) to /kit-pricing.html (queries 'kit fees', 'kit billing', 'how much is kit', 'kit plans') and /ghost-pricing.html ('ghost subscription', 'ghost paid', 'ghost membership', 'ghost plans'). All pricing FAQs gained 'Which plans let me charge for subscriptions?' and a worked fee example on an $8 payment.",
       "Added a MailerLite vs Kit pricing FAQ (+FAQPage JSON-LD) to /mailerlite-vs-kit-cost.html (pos 60, 18 impr; queries 'kit vs mailerlite' 6, 'mailerlite vs convertkit' 5, 'mailerlite vs kit' 3, 'convertkit vs mailerlite', 'mailerlite vs converkit'). Title unchanged.",
-      "New page /substack-vs-beehiiv-cost.html (idea list; break-even paid readers at $5/$8/$10 for every beehiiv Lite tier, yearly and monthly, FAQ). Only one new page this week: a Substack vs Ghost page would overlap /substack-fees.html."
+      "New page /substack-vs-beehiiv-cost.html (idea list; break-even paid readers at $5/$8/$10 for every beehiiv Lite tier, yearly and monthly, FAQ). Only one new page this week: a Substack vs Ghost page would overlap /substack-fees.html.",
+      "2026-12-05: indexing requested by Claude for /substack-vs-beehiiv-cost.html (inspected first as 'URL is not on Google'; request confirmed). Every other unindexed sitemap page already had a request within the last 28 days."
     ],
     "comparison_vs_last_week": "vs 2026-11-28 entry (7d 11-19..11-25): impressions 236 -> 395 (+67%), avg position 47.6 -> 27.2, clicks 0 -> 0. 28d impressions 290 -> 685. Indexed pages 12 -> 19; not indexed 3 -> 2 (/hands-on-tests.html now indexed)."
   },
