@@ -295,7 +295,7 @@
       ],
       "not_indexed_note": "Not yet in either list: free-plans, cheapest-1000/5000/10000/25000/50000, buttondown-pricing, contact (all requested 11-15 to 12-02, within 28 days)."
     },
-    "sitemap": "/sitemap.xml: still 'Couldn't fetch' (取得できませんでした), 0 discovered pages, submitted 2026/11/28, no last-read date. Live sitemap returns 200 application/xml with 31 URLs. 2026-12-05: Claude resubmitted sitemap.xml once (Search Console confirmed 'サイトマップを送信しました'). URL Inspection of the new page also shows no referring sitemap detected.",
+    "sitemap": "/sitemap.xml: still 'Couldn't fetch' (取得できませんでした), 0 discovered pages, submitted 2026/11/28, no last-read date. Live sitemap returns 200 application/xml with 30 URLs. 2026-12-05: Claude resubmitted sitemap.xml once (Search Console confirmed 'サイトマップを送信しました'). URL Inspection of the new page also shows no referring sitemap detected.",
     "indexing_requested": [
       {
         "url": "/substack-vs-beehiiv-cost.html",
