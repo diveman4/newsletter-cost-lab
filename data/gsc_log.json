@@ -301,6 +301,11 @@
         "url": "/substack-vs-beehiiv-cost.html",
         "date": "2026-12-05",
         "by": "Claude"
+      },
+      {
+        "url": "/kit-vs-substack-cost.html",
+        "date": "2026-12-06",
+        "by": "Claude"
       }
     ],
     "actions": [
@@ -311,7 +316,8 @@
       "Added data-built pricing FAQ (+FAQPage JSON-LD) to /kit-pricing.html (queries 'kit fees', 'kit billing', 'how much is kit', 'kit plans') and /ghost-pricing.html ('ghost subscription', 'ghost paid', 'ghost membership', 'ghost plans'). All pricing FAQs gained 'Which plans let me charge for subscriptions?' and a worked fee example on an $8 payment.",
       "Added a MailerLite vs Kit pricing FAQ (+FAQPage JSON-LD) to /mailerlite-vs-kit-cost.html (pos 60, 18 impr; queries 'kit vs mailerlite' 6, 'mailerlite vs convertkit' 5, 'mailerlite vs kit' 3, 'convertkit vs mailerlite', 'mailerlite vs converkit'). Title unchanged.",
       "New page /substack-vs-beehiiv-cost.html (idea list; break-even paid readers at $5/$8/$10 for every beehiiv Lite tier, yearly and monthly, FAQ). Only one new page this week: a Substack vs Ghost page would overlap /substack-fees.html.",
-      "2026-12-05: indexing requested by Claude for /substack-vs-beehiiv-cost.html (inspected first as 'URL is not on Google'; request confirmed). Every other unindexed sitemap page already had a request within the last 28 days."
+      "2026-12-05: indexing requested by Claude for /substack-vs-beehiiv-cost.html (inspected first as 'URL is not on Google'; request confirmed). Every other unindexed sitemap page already had a request within the last 28 days.",
+      "2026-12-06 (TA asked live): footer 'Price guides' row on every page (Kit pricing now linked from all pages, was 14/31); new page /kit-vs-substack-cost.html (Kit free plan 3.5% + $0.30 vs Substack 10% + Stripe; Kit fee confirmed as the only per-sale cost on help.kit.com); indexing requested for it (confirmed)."
     ],
     "comparison_vs_last_week": "vs 2026-11-28 entry (7d 11-19..11-25): impressions 236 -> 395 (+67%), avg position 47.6 -> 27.2, clicks 0 -> 0. 28d impressions 290 -> 685. Indexed pages 12 -> 19; not indexed 3 -> 2 (/hands-on-tests.html now indexed)."
   },
