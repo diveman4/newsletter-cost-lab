@@ -230,7 +230,7 @@ def build(base):
 
     COMPARISONS = [("kit-vs-beehiiv-cost.html", "Kit vs beehiiv"), ("mailerlite-vs-kit-cost.html", "MailerLite vs Kit"),
                    ("ghost-vs-beehiiv-cost.html", "Ghost(Pro) vs beehiiv"), ("mailerlite-vs-beehiiv-cost.html", "MailerLite vs beehiiv"),
-                   ("kit-vs-systemeio-cost.html", "Kit vs systeme.io"), ("substack-vs-beehiiv-cost.html", "Substack vs beehiiv"),
+                   ("kit-vs-systemeio-cost.html", "Kit vs systeme.io"), ("substack-vs-beehiiv-cost.html", "Substack vs beehiiv"), ("kit-vs-substack-cost.html", "Kit vs Substack"),
                    ("substack-fees.html", "Substack vs beehiiv and Ghost (fees)")]
 
 
@@ -303,6 +303,7 @@ def build(base):
 <li><a href="mailerlite-vs-beehiiv-cost.html">MailerLite vs beehiiv cost at every list size</a></li>
 <li><a href="kit-vs-systemeio-cost.html">Kit vs systeme.io cost for free and paid newsletters</a></li>
 <li><a href="substack-vs-beehiiv-cost.html">Substack vs beehiiv cost for free and paid newsletters</a></li>
+<li><a href="kit-vs-substack-cost.html">Kit vs Substack cost: fees for free and paid newsletters</a></li>
 <li><a href="substack-fees.html">Substack fees vs flat-price plans</a></li>
 <li><a href="newsletter-pricing-data.html">All prices as a free CSV/JSON download</a> (updated weekly)</li>
 </ul>
@@ -368,7 +369,7 @@ def build(base):
 <h2>How to read this</h2>
 <p>The rule of thumb: Substack's cut overtakes a flat plan once 10% of your paid revenue is bigger than that plan's monthly price. At $8 per reader, every 10 paid subscribers adds $8 a month to Substack's take. A $49 plan is overtaken at around 62 paid readers.</p>
 <p>Price isn't the only factor. Substack's network can bring readers, and moving paid subscribers off a platform later can mean asking them to re-subscribe. If you expect to charge readers within a year, run your own numbers in the <a href="index.html">calculator</a> before you start.</p>
-<p>Only weighing Substack against beehiiv? See <a href="substack-vs-beehiiv-cost.html">Substack vs beehiiv cost</a>, with break-even points at $5, $8 and $10 a month for every beehiiv Lite tier.</p>
+<p>Only weighing Substack against beehiiv? See <a href="substack-vs-beehiiv-cost.html">Substack vs beehiiv cost</a>, with break-even points at $5, $8 and $10 a month for every beehiiv Lite tier. Against Kit, whose free plan also allows paid subscriptions: <a href="kit-vs-substack-cost.html">Kit vs Substack cost</a>.</p>
 """
     pages.append(("substack-fees.html", "Substack Fees vs beehiiv and Ghost: Break-even Calculator",
                   "When does Substack's 10% cut cost more than a flat beehiiv or Ghost plan? Break-even points by list size, using prices verified " + DATA["verified_on"] + ".", body, None))
@@ -837,6 +838,83 @@ def build(base):
               extra_html=_sb_extra,
               jsonld={"@context": "https://schema.org", "@type": "FAQPage",
                       "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _sb_qa]})
+
+    # ---- Kit vs Substack (all numbers computed from platforms.json)
+    _ks, _kk = P["substack"], P["kit"]
+    _kfm, _sfm = _kk["fee_model"], _ks["fee_model"]
+    _kfree = _kk["free_plan"]["max_subscribers"]
+
+    def _per_payment(p, price):
+        fm = p["fee_model"]
+        if fm["type"] == "own_processing":
+            return price * fm["pct"] / 100 + fm["fixed"]
+        return price * (fm["pct"] + _pr["stripe_pct"]) / 100 + _pr["stripe_fixed"]
+
+    _fee_rows = ""
+    for pz in (5, 8, 10):
+        fk, fs = _per_payment(_kk, pz), _per_payment(_ks, pz)
+        _fee_rows += (f"<tr><td>${pz}</td><td>{money(fk)} (you keep {money(pz - fk)})</td><td>{money(fs)} (you keep {money(pz - fs)})</td>"
+                      f"<td>{money((fs - fk) * 100)}</td></tr>")
+
+    def _ks_flip(s, price):
+        """Smallest number of paying readers at which Substack costs more than Kit's cheapest option (checked with cost())."""
+        for n in range(1, s + 1):
+            a, b = cost(_ks, s, n, price), cost(_kk, s, n, price)
+            if "total" in b and a["total"] > b["total"]:
+                return n
+        return None
+
+    _ks_sizes = [t[0] for t in next(pl for pl in _kk["plans"] if pl["name"] == "Creator")["tiers"] if t[0] > _kfree]
+    _flip_rows = ""
+    for s in _ks_sizes:
+        kc = cost(_kk, s, 1, 8)
+        n8 = _ks_flip(s, 8)
+        _flip_rows += f"<tr><td>{s:,}</td><td>{money(kc['base'])}<small>{html.escape(kc['plan'])}</small></td><td>{f'{n8:,} paying ({n8 / s * 100:.1f}% of list)' if n8 else 'Never within this list size'}</td></tr>"
+    _f8k, _f8s = _per_payment(_kk, 8), _per_payment(_ks, 8)
+    _first_paid = _ks_sizes[0] if _ks_sizes else None
+    _n_first = _ks_flip(_first_paid, 8) if _first_paid else None
+    _kc_first = cost(_kk, _first_paid, 1, 8) if _first_paid else None
+    _ks_qa = [
+        ("Is Kit cheaper than Substack for a paid newsletter?",
+         f"Up to {_kfree:,} subscribers, yes: both are free to use, and per payment Kit charges {_kfm['pct']}% + ${_kfm['fixed']:.2f}, while Substack takes {_sfm['pct']:g}% plus Stripe's {_pr['stripe_pct']}% + ${_pr['stripe_fixed']:.2f}. "
+         f"On an $8 monthly payment that is about {money(_f8k)} on Kit against {money(_f8s)} on Substack. "
+         + (f"Above {_kfree:,} subscribers Kit needs a paid plan ({_kc_first['plan']} from {money(_kc_first['base'])}/month billed yearly up to {_first_paid:,}), so Substack is cheaper until you have about {_n_first:,} paying readers at $8." if _n_first else "")),
+        ("Can I charge readers on Kit's free plan?",
+         f"Yes. {_kk['free_plan']['summary']} Paid subscriptions are allowed on it, with the {_kfm['pct']}% + ${_kfm['fixed']:.2f} transaction fee."),
+        ("Does Kit's fee include card processing?",
+         f"Yes. Kit's help center describes the {_kfm['pct']}% + ${_kfm['fixed']:.2f} per transaction as the only cost of selling through Kit, with no separate Stripe setup (the fixed part differs by currency). Substack's {_sfm['pct']:g}% is charged on top of Stripe's card fees."),
+        ("What does Substack cost if my newsletter is free?",
+         f"Nothing at any list size. Kit is also free up to {_kfree:,} subscribers; past that, a free newsletter costs nothing on Substack but needs a paid Kit plan."),
+    ]
+    _ks_extra = f"""
+<h2>Fees on each reader payment</h2>
+<p>Below {_kfree:,} subscribers neither platform charges a plan price, so the only cost of a paid newsletter is the fee taken from each payment:</p>
+<div class="scroll"><table class="grid-table"><thead><tr><th>Reader pays / month</th><th>{platform_link(_kk)} fee</th><th>{platform_link(_ks)} fee</th><th>Extra Substack fees per 100 paying readers / month</th></tr></thead><tbody>{_fee_rows}</tbody></table></div>
+<p class="fine">Kit: {_kfm['pct']}% + ${_kfm['fixed']:.2f} per transaction, which Kit's <a href="https://help.kit.com/en/articles/4199324-kit-commerce-overview-faqs" rel="noopener" target="_blank">help center</a> describes as the only cost per sale (USD; the fixed part differs by currency). Substack: {_sfm['pct']:g}% plus Stripe's standard {_pr['stripe_pct']}% + ${_pr['stripe_fixed']:.2f} per payment. One payment per paying reader per month; taxes and currency conversion ignored.</p>
+<h2>Above {_kfree:,} subscribers: when Kit's plan price pays for itself</h2>
+<p>Past Kit's free plan you pay for a Kit plan, so Substack can be cheaper until enough readers pay. At $8 a month per reader, Substack becomes the more expensive option at:</p>
+<div class="scroll"><table class="grid-table"><thead><tr><th>Subscribers up to</th><th>Kit plan<br><small>yearly billing</small></th><th>Substack costs more from</th></tr></thead><tbody>{_flip_rows}</tbody></table></div>
+<p class="fine">Both totals include each platform's fees on every payment, as in the table above. Below these numbers, Substack costs less.</p>
+<h2>Kit vs Substack cost FAQ</h2>
+""" + "".join(f"<h3>{html.escape(q)}</h3>\n<p>{html.escape(a)}</p>\n" for q, a in _ks_qa) + """
+<h2>What the numbers leave out</h2>
+<ul>
+<li>Substack's network and recommendations can bring readers, and that isn't priced here. Kit's plans include email marketing features such as automations on paid plans: compare features on each vendor's site.</li>
+<li>Moving paid subscribers between platforms later can be harder than moving a free list.</li>
+<li>For Substack against beehiiv or Ghost(Pro), see <a href="substack-vs-beehiiv-cost.html">Substack vs beehiiv cost</a> and <a href="substack-fees.html">Substack fees vs flat-price plans</a>.</li>
+</ul>
+"""
+    pair_page("kit", "substack", "kit-vs-substack-cost.html",
+              [1000, 5000, 10000, 15000, 25000, 55000],
+              [("kit", "Creator"), ("kit", "Pro")],
+              f"Kit (formerly ConvertKit) and Substack both let you charge readers without a monthly bill: Kit's free plan covers up to {_kfree:,} subscribers with a {_kfm['pct']}% + ${_kfm['fixed']:.2f} transaction fee, and Substack keeps {_sfm['pct']:g}% of paid revenue plus card fees. This page shows what each costs for a free and a paid newsletter.",
+              [f"<strong>Per $8 payment:</strong> about {money(_f8k)} in fees on Kit against {money(_f8s)} on Substack, so on a paid newsletter under {_kfree:,} subscribers Kit costs less."],
+              paid_share=0.05, paid_price=8,
+              title="Kit vs Substack Cost: Fees for Free and Paid Newsletters (" + DATA["verified_on"][:4] + ")",
+              desc=f"Kit (ConvertKit) vs Substack costs: Kit's {_kfm['pct']}% + ${_kfm['fixed']:.2f} fee vs Substack's {_sfm['pct']:g}% plus card fees, and when a paid Kit plan pays for itself above {_kfree:,} subscribers. Prices verified {DATA['verified_on']}.",
+              extra_html=_ks_extra,
+              jsonld={"@context": "https://schema.org", "@type": "FAQPage",
+                      "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _ks_qa]})
 
     # ---- single-platform pricing pages (all numbers from platforms.json)
     def tier_price(plan, s, idx):
