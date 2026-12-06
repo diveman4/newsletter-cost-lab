@@ -136,6 +136,21 @@ def money(x):
 CSS = open(os.path.join(ROOT, "assets", "style.css")).read()
 
 
+# Visit and outbound-click counting (GoatCounter; no cookies). Clicks on links to other sites are sent as events named
+# "<aff|out>-<platform id or host>:<page path>", e.g. "aff-kit:/kit-pricing.html", so each weekly run can see which page sends clicks.
+GOATCOUNTER_CODE = "newsletter-cost-lab"
+_HOSTS = {}
+for _p in DATA["platforms"]:
+    for _k in ("official_url", "pricing_url", "affiliate_url"):
+        if _p.get(_k):
+            _HOSTS[_p[_k].split("/")[2].removeprefix("www.")] = _p["id"]
+TRACKING = ("<script>(function(){var H=" + json.dumps(_HOSTS, separators=(",", ":")) + ";"
+            "document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^=\"http\"]');if(!a)return;"
+            "var h;try{h=new URL(a.href).hostname.replace(/^www\\./,'')}catch(x){return}if(h===location.hostname)return;"
+            "var k=/sponsored/.test(a.rel||'')?'aff':'out';var pg=location.pathname.replace(/^\\/[^\\/]+(?=\\/)/,'')||'/';"
+            "if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:k+'-'+(H[h]||h)+':'+pg,title:(a.textContent||'').trim().slice(0,60),event:true});},true);})();</script>\n"
+            f'<script data-goatcounter="https://{GOATCOUNTER_CODE}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
+
 # Footer links to every single-platform price guide (same order as the home page list; no platform singled out)
 FOOTER_GUIDES = [("kit-pricing.html", "Kit pricing"), ("beehiiv-pricing.html", "beehiiv pricing"),
                  ("mailerlite-pricing.html", "MailerLite pricing"), ("ghost-pricing.html", "Ghost(Pro) pricing"),
@@ -180,6 +195,7 @@ def page(path, title, desc, body, base, jsonld=None):
 <p>Price guides: {" · ".join(f'<a href="{rel}{h}">{html.escape(t)}</a>' for h, t in FOOTER_GUIDES)}</p>
 <p><a href="{rel}about.html">About</a> · <a href="{rel}disclosure.html">Affiliate disclosure</a> · <a href="{rel}privacy.html">Privacy policy</a> · <a href="{rel}changelog.html">Price change log</a> · <a href="{rel}contact.html">Contact</a></p>
 </footer>
+{TRACKING}
 </body>
 </html>
 """
@@ -1402,16 +1418,18 @@ def build(base):
     aff_names = [p["name"] for p in DATA["platforms"] if p.get("affiliate_url")]
     pages.append(("privacy.html", "Privacy Policy", "What Newsletter Cost Lab collects (very little), how affiliate links work, and how to contact us.", f"""
 <h1>Privacy policy</h1>
-<p class="fine">Last updated: 2026-11-23</p>
+<p class="fine">Last updated: 2026-12-06</p>
 <p>{SITE_NAME} is a small independent site. We don't ask for your name, email address or any other personal details, and we don't run ads.</p>
 <h2>What this site collects</h2>
 <ul>
 <li><strong>No accounts, forms or newsletters.</strong> There is nothing to sign up for here.</li>
-<li><strong>No analytics or tracking scripts.</strong> We don't use Google Analytics, advertising pixels or similar tools, and the site itself sets no cookies.</li>
+<li><strong>Privacy-friendly visit counts only.</strong> We count page views and clicks on links to other websites with GoatCounter (details below). We don't use Google Analytics, advertising pixels or similar tools, and no cookies are set.</li>
 <li><strong>The cost calculator runs in your browser.</strong> The numbers you type are not sent to us or stored anywhere.</li>
 </ul>
 <h2>Hosting</h2>
 <p>The site is hosted on GitHub Pages. Like most web hosts, GitHub may log technical data such as your IP address when your browser requests a page, for security and to run the service. We don't receive or use those logs. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">GitHub's privacy statement</a>.</p>
+<h2>Visit statistics (GoatCounter)</h2>
+<p>We use <a href="https://www.goatcounter.com/" rel="noopener" target="_blank">GoatCounter</a> to count how many times each page is viewed and how often links to other websites (including affiliate links) are clicked, so we know which pages are useful. GoatCounter doesn't use cookies or store anything in your browser, and doesn't store IP addresses or the full browser User-Agent. It records totals such as the page, the referring site, browser and operating system, screen size and an approximate country. See <a href="https://www.goatcounter.com/help/privacy" rel="noopener" target="_blank">GoatCounter's privacy notes</a>. Blocking the script with a content blocker doesn't affect how the site works.</p>
 <h2>Search statistics</h2>
 <p>We use Google Search Console to see which search terms bring people to the site. It shows only totals (for example, how many times a page appeared in Google results), not who visited.</p>
 <h2>Affiliate links</h2>
