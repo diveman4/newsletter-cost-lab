@@ -136,6 +136,12 @@ def money(x):
 CSS = open(os.path.join(ROOT, "assets", "style.css")).read()
 
 
+# Footer links to every single-platform price guide (same order as the home page list; no platform singled out)
+FOOTER_GUIDES = [("kit-pricing.html", "Kit pricing"), ("beehiiv-pricing.html", "beehiiv pricing"),
+                 ("mailerlite-pricing.html", "MailerLite pricing"), ("ghost-pricing.html", "Ghost(Pro) pricing"),
+                 ("systemeio-pricing.html", "systeme.io pricing"), ("buttondown-pricing.html", "Buttondown pricing")]
+
+
 def page(path, title, desc, body, base, jsonld=None):
     url = base + ("" if path == "index.html" else path)
     nav = [("index.html", "Cost calculator"), ("free-plans.html", "Free plans"),
@@ -171,6 +177,7 @@ def page(path, title, desc, body, base, jsonld=None):
 </main>
 <footer class="wrap foot">
 <p>Prices last verified against each vendor's own pricing page on <strong>{DATA['verified_on']}</strong>. Vendors change prices without notice. Check the linked pricing page before you buy.</p>
+<p>Price guides: {" · ".join(f'<a href="{rel}{h}">{html.escape(t)}</a>' for h, t in FOOTER_GUIDES)}</p>
 <p><a href="{rel}about.html">About</a> · <a href="{rel}disclosure.html">Affiliate disclosure</a> · <a href="{rel}privacy.html">Privacy policy</a> · <a href="{rel}changelog.html">Price change log</a> · <a href="{rel}contact.html">Contact</a></p>
 </footer>
 </body>
@@ -322,11 +329,11 @@ def build(base):
 <div class="scroll"><table class="grid-table"><thead><tr><th>Platform</th><th>Free up to</th><th>Paid subs on free plan</th><th>What you get</th><th>Source</th></tr></thead><tbody>{rows}</tbody></table></div>
 <h2>Which free plan fits?</h2>
 <ul>
-<li><strong>You want the most room before paying:</strong> Kit's free plan covers up to 10,000 subscribers, the highest fixed cap here. Substack has no cap, but takes 10% when you charge.</li>
+<li><strong>You want the most room before paying:</strong> Kit's free plan covers up to 10,000 subscribers, the highest fixed cap here (what Kit costs after that: <a href="kit-pricing.html">Kit pricing</a>). Substack has no cap, but takes 10% when you charge.</li>
 <li><strong>You want to sell or charge from day one without a monthly bill:</strong> Substack (10% cut), Kit (3.5% + $0.30 per transaction) and systeme.io (0% platform fee, up to 2,000 contacts) allow it on free plans.</li>
 <li><strong>You only need a small list for now:</strong> beehiiv (2,500) also works, but paid subscriptions need a paid plan.</li>
 </ul>
-<p>Want the monthly price once you outgrow the free plan? <a href="index.html">Use the cost calculator</a>.</p>
+<p>Want the monthly price once you outgrow the free plan? <a href="index.html">Use the cost calculator</a>, or see each platform's price guide: {", ".join(f'<a href="{h}">{html.escape(t)}</a>' for h, t in FOOTER_GUIDES)}.</p>
 <p>Kit and beehiiv side by side once you pass their free limits: <a href="kit-vs-beehiiv-cost.html">Kit vs beehiiv cost at every list size</a>.</p>
 """
     pages.append(("free-plans.html", "Newsletter Platform Free Plans Compared (Subscriber Limits, " + DATA["verified_on"][:4] + ")",
@@ -380,7 +387,7 @@ def build(base):
 <h2>4. Is the newsletter the product, or does it support another business?</h2>
 <p>If the newsletter <em>is</em> the product, publishing-first tools (Substack, beehiiv, Ghost) give you a website and archive. If it supports courses, coaching or products, an all-in-one tool like Kit or systeme.io may save you a second subscription.</p>
 <h2>5. What will it cost when you succeed?</h2>
-<p>Put your 12-month subscriber goal into the <a href="../index.html">cost calculator</a>, not today's number. A platform that's free now can cost $100+ a month at 10,000 subscribers.</p>
+<p>Put your 12-month subscriber goal into the <a href="../index.html">cost calculator</a>, not today's number. A platform that's free now can cost $100+ a month at 10,000 subscribers. Each platform's price at every list size: {", ".join(f'<a href="../{h}">{html.escape(t)}</a>' for h, t in FOOTER_GUIDES)}.</p>
 <h2>6. How hard would it be to leave?</h2>
 <p>Exporting a free subscriber list is usually simple. Moving <em>paid</em> subscribers can be harder because payment setups differ between platforms. If you plan to charge, pick the platform you'd be happy to stay on.</p>
 <h2>Quick picks by situation</h2>
