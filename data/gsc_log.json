@@ -306,6 +306,16 @@
         "url": "/kit-vs-substack-cost.html",
         "date": "2026-12-06",
         "by": "Claude"
+      },
+      {
+        "url": "/ghost-vs-kit-cost.html",
+        "date": "2026-12-10",
+        "by": "Claude"
+      },
+      {
+        "url": "/beehiiv-vs-systemeio-cost.html",
+        "date": "2026-12-10",
+        "by": "Claude"
       }
     ],
     "actions": [
@@ -317,7 +327,10 @@
       "Added a MailerLite vs Kit pricing FAQ (+FAQPage JSON-LD) to /mailerlite-vs-kit-cost.html (pos 60, 18 impr; queries 'kit vs mailerlite' 6, 'mailerlite vs convertkit' 5, 'mailerlite vs kit' 3, 'convertkit vs mailerlite', 'mailerlite vs converkit'). Title unchanged.",
       "New page /substack-vs-beehiiv-cost.html (idea list; break-even paid readers at $5/$8/$10 for every beehiiv Lite tier, yearly and monthly, FAQ). Only one new page this week: a Substack vs Ghost page would overlap /substack-fees.html.",
       "2026-12-05: indexing requested by Claude for /substack-vs-beehiiv-cost.html (inspected first as 'URL is not on Google'; request confirmed). Every other unindexed sitemap page already had a request within the last 28 days.",
-      "2026-12-06 (TA asked live): footer 'Price guides' row on every page (Kit pricing now linked from all pages, was 14/31); new page /kit-vs-substack-cost.html (Kit free plan 3.5% + $0.30 vs Substack 10% + Stripe; Kit fee confirmed as the only per-sale cost on help.kit.com); indexing requested for it (confirmed)."
+      "2026-12-06 (TA asked live): footer 'Price guides' row on every page (Kit pricing now linked from all pages, was 14/31); new page /kit-vs-substack-cost.html (Kit free plan 3.5% + $0.30 vs Substack 10% + Stripe; Kit fee confirmed as the only per-sale cost on help.kit.com); indexing requested for it (confirmed).",
+      "2026-12-10 mid-week run: Search Console 7d (12-02..12-08) 0 clicks, 321 impressions, avg position 28.9; top queries 'ghost pricing' 37 impr pos 47.5, 'kit pricing' 20 pos 34.2, 'beehiiv pricing' 19 pos 44.5, 'systeme.io pricing' 10 pos 60.8, 'is beehiiv free' 3 pos 21.3; pages: kit-pricing 107 impr pos 25.7, beehiiv-pricing 92 pos 24.9, ghost-pricing 70 pos 37.9, buttondown-pricing 20 pos 10.4. GoatCounter: 'No data received' since tracking went live 2026-12-06 (script loads on the live site; Claude's browser is excluded via skipgc), consistent with 0 search clicks.",
+      "2026-12-10: near page 1 with CTR 0 ('kit billing' 8.5, 'kit payment plans' 7, 'how much is a kit' 6, 'ghost subscription' 15.3): rewrote only the meta descriptions of /kit-pricing.html (monthly vs yearly billing and starting prices) and /ghost-pricing.html ('Ghost(Pro) subscription'); titles unchanged. /beehiiv-pricing.html left alone (title changed 12-05). Every pricing FAQ now opens with 'Is <platform> free?' (query 'is beehiiv free').",
+      "2026-12-10: new pages /ghost-vs-kit-cost.html (Kit free to 10,000 incl. paid subs vs Ghost(Pro) 0% fee; paying readers at which Ghost(Pro) becomes cheaper) and /beehiiv-vs-systemeio-cost.html (free-plan limits, yearly gap for a paid newsletter); indexing requested for both (inspected as 'URL is not on Google'; confirmed). No other page eligible (all unindexed pages requested within 28 days)."
     ],
     "comparison_vs_last_week": "vs 2026-11-28 entry (7d 11-19..11-25): impressions 236 -> 395 (+67%), avg position 47.6 -> 27.2, clicks 0 -> 0. 28d impressions 290 -> 685. Indexed pages 12 -> 19; not indexed 3 -> 2 (/hands-on-tests.html now indexed)."
   },
