@@ -166,6 +166,8 @@ def page(path, title, desc, body, base, jsonld=None):
     rel = "../" * depth
     nav_html = "".join(f'<a href="{rel}{h}">{html.escape(t)}</a>' for h, t in nav)
     ld = f'<script type="application/ld+json">{json.dumps(jsonld)}</script>' if jsonld else ""
+    if path == "index.html":  # site name for Google Search (WebSite structured data on the home page)
+        ld += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": base}) + "</script>"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -179,6 +181,10 @@ def page(path, title, desc, body, base, jsonld=None):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
+<meta property="og:site_name" content="{html.escape(SITE_NAME)}">
+<link rel="icon" href="{rel}favicon.ico" sizes="48x48">
+<link rel="icon" href="{rel}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{rel}apple-touch-icon.png">
 <style>{CSS}</style>
 {ld}
 </head>
@@ -234,6 +240,8 @@ def build(base):
     os.makedirs(os.path.join(OUT, "guides"))
     os.makedirs(os.path.join(OUT, "assets"))
     shutil.copy(os.path.join(ROOT, "assets", "calc.js"), os.path.join(OUT, "assets", "calc.js"))
+    for _ic in ("favicon.ico", "favicon.svg", "favicon-48.png", "favicon-96.png", "apple-touch-icon.png"):
+        shutil.copy(os.path.join(ROOT, "assets", "icons", _ic), os.path.join(OUT, _ic))
     if os.path.isdir(os.path.join(ROOT, "assets", "tests")):
         shutil.copytree(os.path.join(ROOT, "assets", "tests"), os.path.join(OUT, "assets", "tests"))
     with open(os.path.join(OUT, "assets", "platforms.json"), "w") as f:
