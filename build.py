@@ -199,7 +199,7 @@ def page(path, title, desc, body, base, jsonld=None):
 <footer class="wrap foot">
 <p>Prices last verified against each vendor's own pricing page on <strong>{DATA['verified_on']}</strong>. Vendors change prices without notice. Check the linked pricing page before you buy.</p>
 <p>Price guides: {" · ".join(f'<a href="{rel}{h}">{html.escape(t)}</a>' for h, t in FOOTER_GUIDES)}</p>
-<p><a href="{rel}about.html">About</a> · <a href="{rel}disclosure.html">Affiliate disclosure</a> · <a href="{rel}privacy.html">Privacy policy</a> · <a href="{rel}changelog.html">Price change log</a> · <a href="{rel}contact.html">Contact</a></p>
+<p><a href="{rel}about.html">About</a> · <a href="{rel}disclosure.html">Affiliate disclosure</a> · <a href="{rel}privacy.html">Privacy policy</a> · <a href="{rel}changelog.html">Price change log</a> · <a href="{rel}contact.html">Contact</a> · <a href="https://diveman4.github.io/">{SITE_NAME} home</a></p>
 </footer>
 {TRACKING}
 </body>
