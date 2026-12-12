@@ -154,7 +154,8 @@ TRACKING = ("<script>(function(){var H=" + json.dumps(_HOSTS, separators=(",", "
 # Footer links to every single-platform price guide (same order as the home page list; no platform singled out)
 FOOTER_GUIDES = [("kit-pricing.html", "Kit pricing"), ("beehiiv-pricing.html", "beehiiv pricing"),
                  ("mailerlite-pricing.html", "MailerLite pricing"), ("ghost-pricing.html", "Ghost(Pro) pricing"),
-                 ("systemeio-pricing.html", "systeme.io pricing"), ("buttondown-pricing.html", "Buttondown pricing")]
+                 ("systemeio-pricing.html", "systeme.io pricing"), ("buttondown-pricing.html", "Buttondown pricing"),
+                 ("emailoctopus-pricing.html", "EmailOctopus pricing")]
 
 
 def page(path, title, desc, body, base, jsonld=None):
@@ -250,7 +251,8 @@ def build(base):
     pages = []
     PRICING_GUIDES = [("kit-pricing.html", "Kit pricing explained"), ("beehiiv-pricing.html", "beehiiv pricing explained"),
                       ("mailerlite-pricing.html", "MailerLite pricing explained"), ("ghost-pricing.html", "Ghost(Pro) pricing explained"),
-                      ("systemeio-pricing.html", "systeme.io pricing explained"), ("buttondown-pricing.html", "Buttondown pricing explained")]
+                      ("systemeio-pricing.html", "systeme.io pricing explained"), ("buttondown-pricing.html", "Buttondown pricing explained"),
+                      ("emailoctopus-pricing.html", "EmailOctopus pricing explained")]
 
     COMPARISONS = [("kit-vs-beehiiv-cost.html", "Kit vs beehiiv"), ("mailerlite-vs-kit-cost.html", "MailerLite vs Kit"),
                    ("ghost-vs-beehiiv-cost.html", "Ghost(Pro) vs beehiiv"), ("mailerlite-vs-beehiiv-cost.html", "MailerLite vs beehiiv"),
@@ -317,6 +319,7 @@ def build(base):
 <li><a href="ghost-pricing.html">Ghost(Pro) pricing explained</a>: Starter, Publisher and Business at every list size</li>
 <li><a href="systemeio-pricing.html">systeme.io pricing explained</a>: Free, Startup, Webinar and Unlimited by contact count</li>
 <li><a href="buttondown-pricing.html">Buttondown pricing explained</a>: free plan and every paid tier by subscriber count</li>
+<li><a href="emailoctopus-pricing.html">EmailOctopus pricing explained</a>: free plan to 2,500 subscribers and every Pro tier, yearly vs monthly</li>
 <li><a href="cheapest-newsletter-platform-1000-subscribers.html">Cheapest newsletter platform for 1,000 subscribers</a></li>
 <li><a href="cheapest-newsletter-platform-5000-subscribers.html">Cheapest newsletter platform for 5,000 subscribers</a></li>
 <li><a href="cheapest-newsletter-platform-10000-subscribers.html">Cheapest newsletter platform for 10,000 subscribers</a></li>
@@ -628,8 +631,13 @@ def build(base):
 <p>More detail: <a href="mailerlite-pricing.html">MailerLite pricing</a>, <a href="kit-pricing.html">Kit pricing</a>, <a href="kit-vs-beehiiv-cost.html">Kit vs beehiiv</a>, <a href="mailerlite-vs-beehiiv-cost.html">MailerLite vs beehiiv</a>, or run your own numbers in the <a href="index.html">cost calculator</a>.</p>
 {hands_on_line(["mailerlite", "kit"], only=" and limits")}
 """
+    _mk_big = next((x for x in mk_sizes if x > kit["free_plan"]["max_subscribers"]), mk_sizes[-1])
+    _mk_ml, _mk_kit = cost(ml, _mk_big), cost(kit, _mk_big)
+    _mk_desc = (f"How MailerLite compares to Kit (ConvertKit) on pricing: Kit's free plan holds up to {kit['free_plan']['max_subscribers']:,} subscribers, MailerLite's {ml['free_plan']['max_subscribers']:,}. "
+                f"At {_mk_big:,} subscribers MailerLite {_mk_ml['plan']} is {money(_mk_ml['total'])}/month vs Kit {_mk_kit['plan']} {money(_mk_kit['total'])} (yearly). "
+                f"Every list size to {mk_sizes[-1]:,}, verified {DATA['verified_on']}.")
     pages.append(("mailerlite-vs-kit-cost.html", "MailerLite vs Kit (ConvertKit) Pricing Compared at Every List Size (" + DATA["verified_on"][:4] + ")",
-                  f"MailerLite vs Kit prices side by side from {mk_sizes[0]:,} to {mk_sizes[-1]:,} subscribers, yearly and monthly, using prices verified " + DATA["verified_on"] + ".", body, mk_ld))
+                  _mk_desc, body, mk_ld))
 
     # ---- generic two-platform cost comparison (all numbers computed from platforms.json)
     def pair_page(aid, bid, fname, sizes, plan_pairs, lede, extra_points, paid_share=0.05, paid_price=8, title=None, desc=None, extra_html="", jsonld=None):
@@ -1263,7 +1271,12 @@ def build(base):
                  title=f"beehiiv Pricing {_yr}: Free, Lite and Pro Plans and What Each Costs by List Size",
                  desc=f"How much beehiiv costs: free up to {P['beehiiv']['free_plan']['max_subscribers']:,} subscribers, then Lite and Pro prices from {min(_bt):,} to {max(_bt):,} subscribers on yearly and monthly billing, plus beehiiv's {P['beehiiv']['fee_model']['pct']:g}% cut on paid subscriptions. Verified {DATA['verified_on']}.",
                  extra_related='<li><a href="beehiiv-discount.html">beehiiv discount and promo codes: what actually lowers the price</a></li>\n', faq=True)
-    pricing_page("mailerlite", "mailerlite-pricing.html", faq=True)
+    _ml = P["mailerlite"]
+    _ml_top = max(t[0] for pl in _ml["plans"] for t in pl["tiers"])
+    pricing_page("mailerlite", "mailerlite-pricing.html",
+                 title=f"MailerLite Pricing {_yr}: Free, Comfort and Power Plans by Subscriber Count",
+                 desc=f"MailerLite plans and prices: free up to {_ml['free_plan']['max_subscribers']:,} subscribers, then " + " and ".join(f"{pl['name']} from {money(pl['tiers'][0][1])}/month billed yearly ({money(pl['tiers'][0][2])} monthly)" for pl in _ml["plans"]) + f", with the price at every list size up to {_ml_top:,} subscribers. Verified {DATA['verified_on']}.",
+                 faq=True)
     _g = P["ghost"]
     _g_nopaid = [pl["name"] for pl in _g["plans"] if not pl["paid_subscriptions"]]
     _g_paid = [pl["name"] for pl in _g["plans"] if pl["paid_subscriptions"]]
@@ -1290,6 +1303,13 @@ def build(base):
     pricing_page("buttondown", "buttondown-pricing.html",
                  title=f"Buttondown Pricing {_yr}: Free Plan and Every Paid Tier by Subscriber Count",
                  desc=f"What Buttondown costs per month: free up to {_bd['free_plan']['max_subscribers']:,} subscribers, then every tier up to {_bd_top:,} subscribers on yearly and monthly billing, with add-ons such as paid subscriptions priced separately. Verified {DATA['verified_on']}.",
+                 faq=True)
+    _eo = P["emailoctopus"]
+    _eo_pro = _eo["plans"][0]
+    _eo_top = max(t[0] for t in _eo_pro["tiers"])
+    pricing_page("emailoctopus", "emailoctopus-pricing.html",
+                 title=f"EmailOctopus Pricing {_yr}: Free Plan and Pro Cost at Every Subscriber Count",
+                 desc=f"What EmailOctopus costs: free up to {_eo['free_plan']['max_subscribers']:,} subscribers, then Pro from {money(_eo_pro['tiers'][0][1])}/month billed yearly ({money(_eo_pro['tiers'][0][2])} monthly), with every tier up to {_eo_top:,} subscribers on yearly and monthly billing and the cheapest alternative at each size. Verified {DATA['verified_on']}.",
                  faq=True)
 
     # ---- beehiiv discounts (numbers from platforms.json: tiers, referral_offer, yearly_saving_claim)

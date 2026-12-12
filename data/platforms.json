@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-12-05",
+  "verified_on": "2026-12-12",
   "currency": "USD",
   "notes": "Prices are the monthly amount shown on each vendor's public pricing page. 'annual' = monthly equivalent when billed yearly; 'monthly' = billed month-to-month. A tier value applies up to that subscriber count. null = not offered / not verified.",
   "processing": {
@@ -784,9 +784,164 @@
       ],
       "affiliate_program": null,
       "annual_note": "Annual price = Buttondown's stated yearly price (two months free) divided by 12. 100,000+ subscribers is a custom quote."
+    },
+    {
+      "id": "emailoctopus",
+      "name": "EmailOctopus",
+      "pricing_url": "https://emailoctopus.com/pricing",
+      "official_url": "https://emailoctopus.com/",
+      "affiliate_url": null,
+      "free_plan": {
+        "max_subscribers": 2500,
+        "paid_subscriptions": false,
+        "summary": "Free Starter plan up to 2,500 subscribers and 10,000 emails per month, with EmailOctopus branding on emails, 1 landing page, 1 form and 1 user."
+      },
+      "fee_model": {
+        "type": "not_compared",
+        "label": "Paid-newsletter fees not compared yet"
+      },
+      "plans": [
+        {
+          "name": "Pro",
+          "paid_subscriptions": false,
+          "monthly_factor_note": "EmailOctopus Pro prices in USD from EmailOctopus's pricing page and its published price list (emailoctopus.com/pricing.md); yearly plans are paid a year up front. Each Pro tier includes a monthly email allowance (10,000 emails up to 1,000 subscribers, 25,000 at 2,500, then 10 emails per subscriber per month); sending more needs a larger tier. EmailOctopus Connect (its Amazon SES product) is priced separately and not shown. Above 100,000 subscribers EmailOctopus lists more tiers up to 500,000, which aren't in our tables.",
+          "tiers": [
+            [
+              500,
+              9,
+              10
+            ],
+            [
+              1000,
+              12,
+              13.5
+            ],
+            [
+              2500,
+              18,
+              20
+            ],
+            [
+              5000,
+              28,
+              31.5
+            ],
+            [
+              7500,
+              34,
+              38
+            ],
+            [
+              10000,
+              40,
+              44.5
+            ],
+            [
+              15000,
+              54,
+              60
+            ],
+            [
+              20000,
+              70,
+              78
+            ],
+            [
+              25000,
+              85,
+              94.5
+            ],
+            [
+              30000,
+              100,
+              112
+            ],
+            [
+              35000,
+              115,
+              128
+            ],
+            [
+              40000,
+              130,
+              145
+            ],
+            [
+              45000,
+              145,
+              162
+            ],
+            [
+              50000,
+              160,
+              178
+            ],
+            [
+              55000,
+              175,
+              195
+            ],
+            [
+              60000,
+              190,
+              212
+            ],
+            [
+              65000,
+              205,
+              228
+            ],
+            [
+              70000,
+              220,
+              245
+            ],
+            [
+              75000,
+              235,
+              262
+            ],
+            [
+              80000,
+              250,
+              278
+            ],
+            [
+              85000,
+              265,
+              295
+            ],
+            [
+              90000,
+              280,
+              312
+            ],
+            [
+              95000,
+              295,
+              328
+            ],
+            [
+              100000,
+              310,
+              345
+            ]
+          ]
+        }
+      ],
+      "annual_note": "Yearly totals on EmailOctopus's price list are the monthly equivalent times 12 (for example $144 a year for up to 1,000 subscribers).",
+      "affiliate_program": null
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-12",
+      "changes": [
+        "Re-checked all prices; no changes. Kit, beehiiv, MailerLite, Ghost(Pro), Substack, systeme.io and Buttondown checked on yearly and month-to-month billing; free-plan limits unchanged.",
+        "Added EmailOctopus: free Starter plan up to 2,500 subscribers (10,000 emails a month); Pro from $9/month billed yearly ($10 month to month) for up to 500 subscribers, $40/month billed yearly ($44.50 month to month) at 10,000 and $310/month billed yearly ($345 month to month) at 100,000. Prices from EmailOctopus's pricing page, cross-checked with its published price list.",
+        "Temporary offers seen but not used in our tables: MailerLite still shows a 26% discount code for annual plans. beehiiv's partner offer (14-day trial and 20% off the first 3 months) and its 'yearly billing saves up to 20%' statement are unchanged. Affiliate programs re-checked (Kit, beehiiv, systeme.io): no changes."
+      ]
+    },
     {
       "date": "2026-12-05",
       "changes": [
