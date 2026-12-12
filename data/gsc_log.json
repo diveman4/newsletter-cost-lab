@@ -287,7 +287,7 @@
       ],
       "not_indexed_note": "Not yet in either list: free-plans, cheapest-1000/5000/10000/25000/50000, ghost-vs-kit, beehiiv-vs-systemeio (all requested 11-15 to 12-10, within 28 days). Newly indexed since last week: /contact.html, /buttondown-pricing.html. All 4 'crawled - not indexed' pages are two-platform comparison pages."
     },
-    "sitemap": "/sitemap.xml: still 'Couldn't fetch' (取得できませんでした), 0 discovered pages, last submitted 2026/12/05, no last-read date. 2026-12-12: live sitemap returns 200 (36 URLs incl. the new page); Claude resubmitted sitemap.xml once (Search Console confirmed 'サイトマップを送信しました'); status right after still 'Couldn't fetch'.",
+    "sitemap": "/sitemap.xml: still 'Couldn't fetch' (取得できませんでした), 0 discovered pages, last submitted 2026/12/05, no last-read date. 2026-12-12: live sitemap returns 200 (34 URLs incl. the new page); Claude resubmitted sitemap.xml once (Search Console confirmed 'サイトマップを送信しました'); status right after still 'Couldn't fetch'.",
     "goatcounter": {
       "visits_7d": 0,
       "top_pages": [],
