@@ -287,7 +287,7 @@
       ],
       "not_indexed_note": "Not yet in either list: free-plans, cheapest-1000/5000/10000/25000/50000, ghost-vs-kit, beehiiv-vs-systemeio (all requested 11-15 to 12-10, within 28 days). Newly indexed since last week: /contact.html, /buttondown-pricing.html. All 4 'crawled - not indexed' pages are two-platform comparison pages."
     },
-    "sitemap": "/sitemap.xml: still 'Couldn't fetch' (取得できませんでした), 0 discovered pages, last submitted 2026/12/05, no last-read date.",
+    "sitemap": "/sitemap.xml: still 'Couldn't fetch' (取得できませんでした), 0 discovered pages, last submitted 2026/12/05, no last-read date. 2026-12-12: live sitemap returns 200 (36 URLs incl. the new page); Claude resubmitted sitemap.xml once (Search Console confirmed 'サイトマップを送信しました'); status right after still 'Couldn't fetch'.",
     "goatcounter": {
       "visits_7d": 0,
       "top_pages": [],
@@ -295,14 +295,21 @@
       "clicks": [],
       "note": "Dashboard still shows 'No data received' (logged in as TA). Consistent with 0 search clicks."
     },
-    "indexing_requested": [],
+    "indexing_requested": [
+      {
+        "url": "/emailoctopus-pricing.html",
+        "date": "2026-12-12",
+        "by": "Claude"
+      }
+    ],
     "actions": [
       "Prices re-checked 2026-12-12 (Kit, beehiiv, MailerLite, Ghost(Pro), Substack, systeme.io, Buttondown; yearly and month-to-month): no changes. Affiliate programs unchanged.",
       "Revenue signal: none yet (GoatCounter has no data; 0 search clicks), so no CTA changes.",
       "Near page 1 (pos <=20, CTR <2%): kit payment plans 7, kit monthly 10.7, kit billing 11, kit and price 16 -> /kit-pricing.html and ghost subscription 14.2 -> /ghost-pricing.html: meta descriptions changed 2026-12-10 (data only through 12-09), so left alone. beehiiv cost 14 -> /beehiiv-pricing.html: title changed 12-05; since then 7d impressions 36 -> 90 and position 37.6 -> 25.9, so left alone. 'how does mailerlite compare to kit on pricing?' pos 10 -> /mailerlite-vs-kit-cost.html: meta description rewritten to answer it directly (free-plan limits 10,000 vs 250; price at 15,000 subscribers); title unchanged. site:chorusone.beehiiv.com ignored (unrelated).",
       "Effect of earlier changes: /beehiiv-pricing.html up (above). /mailerlite-vs-kit-cost.html position 60.4 -> 35.7 after the 12-05 FAQ (3 impressions). /kit-pricing.html 112 -> 105 impressions, position 14.1 -> 26.6, and /ghost-pricing.html 158 -> 74, position 20.2 -> 39.8 (the 'ghost(pro)'/'ghostpro' queries at positions 6-9 disappeared this week); 12-10 description changes too recent to judge.",
       "/mailerlite-pricing.html had 0 impressions in the last 7 days (37 the week before, 95 in 28 days) though still indexed: title and meta description rewritten for the first time to name the plans (Free, Comfort, Power) and starting prices (earlier queries: 'mailerlite pricing', 'mailerlite plans', 'mailerlite price').",
-      "New platform + page: EmailOctopus added to platforms.json (verified on emailoctopus.com/pricing and its published price list) and new page /emailoctopus-pricing.html. Reason: the newest single-platform guide (/buttondown-pricing.html) ranks at average position 9.9 with 24 impressions within 10 days, while two-platform comparison pages keep landing in 'crawled - not indexed' (4 pages), so a guide for another lower-competition newsletter tool is more promising than another comparison. EmailOctopus now also appears in the calculator, cheapest-at-N pages, free-plan table, dataset and CSV. Only one new page this week (quality over quantity)."
+      "New platform + page: EmailOctopus added to platforms.json (verified on emailoctopus.com/pricing and its published price list) and new page /emailoctopus-pricing.html. Reason: the newest single-platform guide (/buttondown-pricing.html) ranks at average position 9.9 with 24 impressions within 10 days, while two-platform comparison pages keep landing in 'crawled - not indexed' (4 pages), so a guide for another lower-competition newsletter tool is more promising than another comparison. EmailOctopus now also appears in the calculator, cheapest-at-N pages, free-plan table, dataset and CSV. Only one new page this week (quality over quantity).",
+      "2026-12-12: published and confirmed live (verified_on 2026-12-12 in footer; new page 200). Indexing requested by Claude for /emailoctopus-pricing.html (inspected first as 'URL is not on Google'; request confirmed). No other page eligible (every unindexed page had a request within 28 days)."
     ]
   },
   {
