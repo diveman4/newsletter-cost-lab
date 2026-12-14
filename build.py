@@ -1632,8 +1632,11 @@ def build(base):
     urls = "".join(f"<url><loc>{base}{'' if p[0]=='index.html' else p[0]}</loc><lastmod>{today}</lastmod></url>" for p in pages)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
+    # Plain-text copy of the same URL list (Search Console kept showing "Couldn't fetch" for sitemap.xml; added 2026-12-14)
+    with open(os.path.join(OUT, "sitemap.txt"), "w") as f:
+        f.write("".join(f"{base}{'' if p[0]=='index.html' else p[0]}\n" for p in pages))
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
-        f.write(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")
+        f.write(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\nSitemap: {base}sitemap.txt\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     print("built", len(pages) + 1, "pages into", OUT)
 
