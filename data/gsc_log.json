@@ -287,7 +287,7 @@
       ],
       "not_indexed_note": "Not yet in either list: free-plans, cheapest-1000/5000/10000/25000/50000, ghost-vs-kit, beehiiv-vs-systemeio (all requested 11-15 to 12-10, within 28 days). Newly indexed since last week: /contact.html, /buttondown-pricing.html. All 4 'crawled - not indexed' pages are two-platform comparison pages."
     },
-    "sitemap": "/sitemap.xml: still 'Couldn't fetch' (取得できませんでした), 0 discovered pages, last submitted 2026/12/05, no last-read date. 2026-12-12: live sitemap returns 200 (34 URLs incl. the new page); Claude resubmitted sitemap.xml once (Search Console confirmed 'サイトマップを送信しました'); status right after still 'Couldn't fetch'.",
+    "sitemap": "/sitemap.xml: still 'Couldn't fetch' (取得できませんでした), 0 discovered pages, last submitted 2026/12/05, no last-read date. 2026-12-12: live sitemap returns 200 (34 URLs incl. the new page); Claude resubmitted sitemap.xml once (Search Console confirmed 'サイトマップを送信しました'); status right after still 'Couldn't fetch'. 2026-12-14 (TA approved live): added sitemap.txt (same 34 URLs, plain text; also listed in robots.txt) and submitted it as a second sitemap (confirmed 'サイトマップを送信しました'); right after, both show 'Couldn't fetch'. sitemap.xml kept.",
     "goatcounter": {
       "visits_7d": 0,
       "top_pages": [],
@@ -300,6 +300,30 @@
         "url": "/emailoctopus-pricing.html",
         "date": "2026-12-12",
         "by": "Claude"
+      },
+      {
+        "url": "/kit-pricing.html",
+        "date": "2026-12-14",
+        "by": "Claude",
+        "note": "re-crawl of an indexed page; TA approved live on 2026-12-14"
+      },
+      {
+        "url": "/beehiiv-pricing.html",
+        "date": "2026-12-14",
+        "by": "Claude",
+        "note": "re-crawl of an indexed page; TA approved live on 2026-12-14"
+      },
+      {
+        "url": "/ghost-pricing.html",
+        "date": "2026-12-14",
+        "by": "Claude",
+        "note": "re-crawl of an indexed page; TA approved live on 2026-12-14"
+      },
+      {
+        "url": "/mailerlite-pricing.html",
+        "date": "2026-12-14",
+        "by": "Claude",
+        "note": "re-crawl of an indexed page; TA approved live on 2026-12-14"
       }
     ],
     "actions": [
@@ -309,7 +333,9 @@
       "Effect of earlier changes: /beehiiv-pricing.html up (above). /mailerlite-vs-kit-cost.html position 60.4 -> 35.7 after the 12-05 FAQ (3 impressions). /kit-pricing.html 112 -> 105 impressions, position 14.1 -> 26.6, and /ghost-pricing.html 158 -> 74, position 20.2 -> 39.8 (the 'ghost(pro)'/'ghostpro' queries at positions 6-9 disappeared this week); 12-10 description changes too recent to judge.",
       "/mailerlite-pricing.html had 0 impressions in the last 7 days (37 the week before, 95 in 28 days) though still indexed: title and meta description rewritten for the first time to name the plans (Free, Comfort, Power) and starting prices (earlier queries: 'mailerlite pricing', 'mailerlite plans', 'mailerlite price').",
       "New platform + page: EmailOctopus added to platforms.json (verified on emailoctopus.com/pricing and its published price list) and new page /emailoctopus-pricing.html. Reason: the newest single-platform guide (/buttondown-pricing.html) ranks at average position 9.9 with 24 impressions within 10 days, while two-platform comparison pages keep landing in 'crawled - not indexed' (4 pages), so a guide for another lower-competition newsletter tool is more promising than another comparison. EmailOctopus now also appears in the calculator, cheapest-at-N pages, free-plan table, dataset and CSV. Only one new page this week (quality over quantity).",
-      "2026-12-12: published and confirmed live (verified_on 2026-12-12 in footer; new page 200). Indexing requested by Claude for /emailoctopus-pricing.html (inspected first as 'URL is not on Google'; request confirmed). No other page eligible (every unindexed page had a request within 28 days)."
+      "2026-12-12: published and confirmed live (verified_on 2026-12-12 in footer; new page 200). Indexing requested by Claude for /emailoctopus-pricing.html (inspected first as 'URL is not on Google'; request confirmed). No other page eligible (every unindexed page had a request within 28 days).",
+      "2026-12-14 (TA asked live: impressions falling): daily impressions peaked 11-26..12-04 (up to 84/day) and fell to 24-44/day by 12-08..12-12. Week 12-06..12-12 vs 11-29..12-05: impressions 392 -> 249, avg position 25.6 -> 31.6; first click ever (12-10, 'kit payment plans', pos 6). By page: beehiiv-pricing 93 -> 37 (pos 22.7 -> 52.7), ghost-pricing 110 -> 66 (22.7 -> 41.4), kit-pricing 109 -> 98 (18.1 -> 25.7), mailerlite-pricing 20 -> 0, systemeio-pricing 22 -> 4; up: buttondown-pricing 10 -> 30 (pos 9.1), mailerlite-vs-kit-cost pos 54.8 -> 7.7. Head queries slipped: kit pricing 20 -> 36.2, beehiiv pricing 34.1 -> 49.7, ghost pricing 47.1 -> 53.5; Ghost(Pro) long-tail (ghost pro, ghost(pro), ghostpro) mostly gone.",
+      "2026-12-14 diagnosis: URL Inspection shows Google last crawled kit-pricing and beehiiv-pricing on 2026-11-09 (ghost/mailerlite 11-15, systemeio 11-18), and no referring sitemap. So every title, description and FAQ change since then is unseen by Google; the drop is Google re-ranking the old versions (normal new-site volatility), not a reaction to our edits. Act: re-crawl requested (TA approved) for kit, beehiiv, ghost and mailerlite pricing pages (all confirmed); systemeio-pricing skipped because its last request (11-18) is within 28 days (TA approved requesting it once eligible, from 12-16). sitemap.txt added and submitted. No content or title changes this time, so the re-crawl result can be read cleanly next week."
     ]
   },
   {
