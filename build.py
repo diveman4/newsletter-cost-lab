@@ -325,6 +325,7 @@ def build(base):
 <li><a href="cheapest-newsletter-platform-10000-subscribers.html">Cheapest newsletter platform for 10,000 subscribers</a></li>
 <li><a href="cheapest-newsletter-platform-25000-subscribers.html">Cheapest newsletter platform for 25,000 subscribers</a></li>
 <li><a href="cheapest-newsletter-platform-50000-subscribers.html">Cheapest newsletter platform for 50,000 subscribers</a></li>
+<li><a href="cheapest-newsletter-platform-100000-subscribers.html">Cheapest newsletter platform for 100,000 subscribers</a> (and what bigger lists cost)</li>
 <li><a href="kit-vs-beehiiv-cost.html">Kit vs beehiiv cost at every list size</a></li>
 <li><a href="mailerlite-vs-kit-cost.html">MailerLite vs Kit cost at every list size</a></li>
 <li><a href="ghost-vs-beehiiv-cost.html">Ghost(Pro) vs beehiiv cost for free and paid newsletters</a></li>
@@ -1253,6 +1254,7 @@ def build(base):
 <li><a href="cheapest-newsletter-platform-10000-subscribers.html">Cheapest newsletter platform for 10,000 subscribers</a></li>
 <li><a href="cheapest-newsletter-platform-25000-subscribers.html">Cheapest newsletter platform for 25,000 subscribers</a></li>
 <li><a href="cheapest-newsletter-platform-50000-subscribers.html">Cheapest newsletter platform for 50,000 subscribers</a></li>
+<li><a href="cheapest-newsletter-platform-100000-subscribers.html">Cheapest newsletter platform for 100,000 subscribers</a> (and what bigger lists cost)</li>
 <li>Other price guides: {", ".join(f'<a href="{g}">{html.escape(t)}</a>' for g, t in PRICING_GUIDES if g != fname)}</li>
 {extra_related}<li><a href="free-plans.html">Free plans compared</a></li>
 <li><a href="changelog.html">Price change log</a></li>
@@ -1400,7 +1402,7 @@ def build(base):
         names = list(names)
         return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
 
-    def cheapest_page(S, over, paid_n, paid_price, lede, over_note):
+    def cheapest_page(S, over, paid_n, paid_price, lede, over_note, extra_html="", desc=None):
         free_y = rank_rows(S)
         free_m = rank_rows(S, billing="monthly")
         paid_y = rank_rows(S, paid_n, paid_price)
@@ -1447,13 +1449,13 @@ def build(base):
 <h2>If you'll pass {S:,} soon: prices at {over:,}</h2>
 <div class="scroll"><table class="grid-table"><thead><tr><th>Platform</th><th>Plan</th><th>Plan price</th><th>Total / month</th></tr></thead><tbody>{rows_html(over_y)}</tbody></table></div>
 <p class="fine">Free newsletter, yearly billing. Free plans have hard subscriber caps and paid plans are priced in tiers, so a few hundred extra subscribers can move you into the next price band.</p>
-<p>Different list size? Use the <a href="index.html">cost calculator</a> or see the rankings for {names_and([f'<a href="cheapest-newsletter-platform-{n}-subscribers.html">{n:,}</a>' for n in CHEAPEST_SIZES if n != S])} subscribers. Only comparing two platforms? See {names_and([f'<a href="{f}">{html.escape(t)}</a>' for f, t in COMPARISONS if f != "substack-fees.html"]).replace(" and ", " or ")}. Single-platform price guides: {", ".join(f'<a href="{g}">{html.escape(t.replace(" pricing explained", ""))}</a>' for g, t in PRICING_GUIDES)}. All free-plan limits: <a href="free-plans.html">free plans compared</a>.</p>
+{extra_html}<p>Different list size? Use the <a href="index.html">cost calculator</a> or see the rankings for {names_and([f'<a href="cheapest-newsletter-platform-{n}-subscribers.html">{n:,}</a>' for n in CHEAPEST_SIZES if n != S])} subscribers. Only comparing two platforms? See {names_and([f'<a href="{f}">{html.escape(t)}</a>' for f, t in COMPARISONS if f != "substack-fees.html"]).replace(" and ", " or ")}. Single-platform price guides: {", ".join(f'<a href="{g}">{html.escape(t.replace(" pricing explained", ""))}</a>' for g, t in PRICING_GUIDES)}. All free-plan limits: <a href="free-plans.html">free plans compared</a>.</p>
 {hands_on_line([q["id"] for q in DATA["platforms"]], what="this ranking")}
 """
         pages.append((f"cheapest-newsletter-platform-{S}-subscribers.html", f"Cheapest Newsletter Platform for {S:,} Subscribers (" + DATA["verified_on"][:4] + ")",
-                      f"Every newsletter platform ranked by monthly cost at {S:,} subscribers, for free and paid newsletters, using prices verified " + DATA["verified_on"] + ".", body, None))
+                      desc or (f"Every newsletter platform ranked by monthly cost at {S:,} subscribers, for free and paid newsletters, using prices verified " + DATA["verified_on"] + "."), body, None))
 
-    CHEAPEST_SIZES = [1000, 5000, 10000, 25000, 50000]
+    CHEAPEST_SIZES = [1000, 5000, 10000, 25000, 50000, 100000]
     cheapest_page(1000, 3000, 50, 8,
                   "1,000 subscribers is a common first-year goal, and at this size several platforms are still free.",
                   f"Free plans on beehiiv (up to {P['beehiiv']['free_plan']['max_subscribers']:,}) and systeme.io (up to {P['systemeio']['free_plan']['max_subscribers']:,}) stop before that, while Kit's goes to {P['kit']['free_plan']['max_subscribers']:,}, so check where you expect to be in a year.")
@@ -1472,6 +1474,42 @@ def build(base):
     cheapest_page(50000, 55000, 2500, 8,
                   f"50,000 subscribers is a large list. Every free plan with a cap is long gone, and the gap between the cheapest and the most expensive plan we track is {money(_gap50)} a month on yearly billing.",
                   f"systeme.io {_s_unl} has no contact cap in our data, so its price doesn't change; the other platforms step up in tiers, some of them at 50,000.")
+
+    # 100,000 subscribers: also says which platforms publish no price at this size, and what our data shows above it
+    _big = [100000, 150000, 250000, 500000]
+    _no100 = [q for q in DATA["platforms"] if "skip" in cost(q, 100000)]
+    def _top(q):
+        return max((t[0] for pl in q["plans"] for t in pl["tiers"]), default=0)
+    _no_lines = "".join(
+        f"<li><strong>{html.escape(q['name'])}:</strong> the largest list size with a published price in our data is {_top(q):,} "
+        f"({money(cost(q, _top(q))['total'])}/month on yearly billing)."
+        + (" " + html.escape(q["annual_note"].split(". ")[-1].rstrip(".")) + "." if "custom quote" in q.get("annual_note", "") else
+           f" For a bigger list, check <a href=\"{html.escape(q['pricing_url'])}\" rel=\"nofollow noopener\" target=\"_blank\">{html.escape(q['name'])}'s pricing page</a> or ask {html.escape(q['name'])} for a quote.")
+        + "</li>" for q in _no100)
+    def _bigcell(q, n):
+        c = cost(q, n)
+        return f"{money(c['total'])} ({html.escape(c['plan'])})" if "total" in c else "No published price in our data"
+    _big_rows = "".join(f"<tr><td>{platform_link(q)}</td>" + "".join(f"<td>{_bigcell(q, n)}</td>" for n in _big[1:]) + "</tr>"
+                        for q in sorted(DATA["platforms"], key=lambda q: (cost(q, 500000).get("total", 1e9), cost(q, 250000).get("total", 1e9), cost(q, 150000).get("total", 1e9), q["name"].lower())))
+    _with500 = [q for q in DATA["platforms"] if "total" in cost(q, 500000)]
+    _bp = P["beehiiv"]["plans"][-1]
+    _extra100 = f"""
+<h2>Not in the 100,000 tables</h2>
+<ul>
+{_no_lines}
+<li><strong>Paid newsletters:</strong> {html.escape(names_and([q['name'] for q in DATA['platforms'] if q['fee_model']['type'] == 'not_compared']))} aren't in the paid table because we haven't compared their paid-newsletter fees yet.</li>
+</ul>
+
+<h2>Bigger than 100,000: what our data shows at 150,000, 250,000 and 500,000</h2>
+<p>In our data, most platforms' published prices stop at or before 100,000 subscribers. Above that, {html.escape(names_and([q['name'] for q in _with500]))} {'have' if len(_with500) > 1 else 'has'} a published price at 500,000, and beehiiv's {html.escape(_bp['name'])} plan has published tiers up to {_bp['tiers'][-1][0]:,} subscribers.</p>
+<div class="scroll"><table class="grid-table"><thead><tr><th>Platform</th><th>150,000</th><th>250,000</th><th>500,000</th></tr></thead><tbody>{_big_rows}</tbody></table></div>
+<p class="fine">Free newsletter, yearly billing, plan price only. "No published price in our data" means we have no price for that list size from the vendor's pricing page (last checked {DATA['verified_on']}); it doesn't mean the platform can't handle the list. At these sizes, sending limits, deliverability support and contract terms matter as much as the list price, so ask each vendor for a quote too.</p>
+"""
+    cheapest_page(100000, 150000, 5000, 8,
+                  f"At 100,000 subscribers the price lists of {names_and([q['name'] for q in _no100])} have already ended in our data, so fewer platforms can be ranked here.",
+                  f"Apart from Substack, only {names_and([q['name'] for q in DATA['platforms'] if q['id'] != 'substack' and 'total' in cost(q, 150000)])} have a price above 100,000 in our data; see the section on bigger lists below.",
+                  extra_html=_extra100,
+                  desc=f"Which newsletter platform is cheapest at 100,000 subscribers, for free and paid newsletters, and which publish prices at 150,000 to 500,000. Prices verified {DATA['verified_on']}.")
 
     # ---- hands-on test results (only when TA has written at least one results file)
     if TESTS:
