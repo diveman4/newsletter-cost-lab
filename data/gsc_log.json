@@ -324,6 +324,32 @@
         "date": "2026-12-14",
         "by": "Claude",
         "note": "re-crawl of an indexed page; TA approved live on 2026-12-14"
+      },
+      {
+        "url": "/cheapest-newsletter-platform-100000-subscribers.html",
+        "date": "2026-12-16",
+        "by": "Claude"
+      },
+      {
+        "url": "/cheapest-newsletter-platform-1000-subscribers.html",
+        "date": "2026-12-16",
+        "by": "Claude"
+      },
+      {
+        "url": "/cheapest-newsletter-platform-5000-subscribers.html",
+        "date": "2026-12-16",
+        "by": "Claude"
+      },
+      {
+        "url": "/cheapest-newsletter-platform-25000-subscribers.html",
+        "date": "2026-12-16",
+        "by": "Claude"
+      },
+      {
+        "url": "/systemeio-pricing.html",
+        "date": "2026-12-16",
+        "by": "Claude",
+        "note": "re-crawl of an indexed page; TA approved on 2026-12-14 once eligible (last request 2026-11-18)"
       }
     ],
     "actions": [
@@ -335,7 +361,12 @@
       "New platform + page: EmailOctopus added to platforms.json (verified on emailoctopus.com/pricing and its published price list) and new page /emailoctopus-pricing.html. Reason: the newest single-platform guide (/buttondown-pricing.html) ranks at average position 9.9 with 24 impressions within 10 days, while two-platform comparison pages keep landing in 'crawled - not indexed' (4 pages), so a guide for another lower-competition newsletter tool is more promising than another comparison. EmailOctopus now also appears in the calculator, cheapest-at-N pages, free-plan table, dataset and CSV. Only one new page this week (quality over quantity).",
       "2026-12-12: published and confirmed live (verified_on 2026-12-12 in footer; new page 200). Indexing requested by Claude for /emailoctopus-pricing.html (inspected first as 'URL is not on Google'; request confirmed). No other page eligible (every unindexed page had a request within 28 days).",
       "2026-12-14 (TA asked live: impressions falling): daily impressions peaked 11-26..12-04 (up to 84/day) and fell to 24-44/day by 12-08..12-12. Week 12-06..12-12 vs 11-29..12-05: impressions 392 -> 249, avg position 25.6 -> 31.6; first click ever (12-10, 'kit payment plans', pos 6). By page: beehiiv-pricing 93 -> 37 (pos 22.7 -> 52.7), ghost-pricing 110 -> 66 (22.7 -> 41.4), kit-pricing 109 -> 98 (18.1 -> 25.7), mailerlite-pricing 20 -> 0, systemeio-pricing 22 -> 4; up: buttondown-pricing 10 -> 30 (pos 9.1), mailerlite-vs-kit-cost pos 54.8 -> 7.7. Head queries slipped: kit pricing 20 -> 36.2, beehiiv pricing 34.1 -> 49.7, ghost pricing 47.1 -> 53.5; Ghost(Pro) long-tail (ghost pro, ghost(pro), ghostpro) mostly gone.",
-      "2026-12-14 diagnosis: URL Inspection shows Google last crawled kit-pricing and beehiiv-pricing on 2026-11-09 (ghost/mailerlite 11-15, systemeio 11-18), and no referring sitemap. So every title, description and FAQ change since then is unseen by Google; the drop is Google re-ranking the old versions (normal new-site volatility), not a reaction to our edits. Act: re-crawl requested (TA approved) for kit, beehiiv, ghost and mailerlite pricing pages (all confirmed); systemeio-pricing skipped because its last request (11-18) is within 28 days (TA approved requesting it once eligible, from 12-16). sitemap.txt added and submitted. No content or title changes this time, so the re-crawl result can be read cleanly next week."
+      "2026-12-14 diagnosis: URL Inspection shows Google last crawled kit-pricing and beehiiv-pricing on 2026-11-09 (ghost/mailerlite 11-15, systemeio 11-18), and no referring sitemap. So every title, description and FAQ change since then is unseen by Google; the drop is Google re-ranking the old versions (normal new-site volatility), not a reaction to our edits. Act: re-crawl requested (TA approved) for kit, beehiiv, ghost and mailerlite pricing pages (all confirmed); systemeio-pricing skipped because its last request (11-18) is within 28 days (TA approved requesting it once eligible, from 12-16). sitemap.txt added and submitted. No content or title changes this time, so the re-crawl result can be read cleanly next week.",
+      "2026-12-16 mid-week run: Search Console 7d (12-08..12-14) 1 click, 237 impressions, CTR 0.4%, avg position 30.9, 36 queries. Click: 'kit payment plans' (6 impr, pos 6.0). Top: ghost pricing 24 pos 50.5, beehiiv pricing 18 pos 49.4, kit pricing 16 pos 35.6, 'how does mailerlite compare to kit on pricing?' 7 pos 8.1, systeme.io pricing 5 pos 39.6, beehiiv scale plan 5 pos 79.6, kit monthly 4 pos 10.8. Pages: kit-pricing 88 impr pos 27.0 (1 click), ghost-pricing 50 pos 43.7, beehiiv-pricing 39 pos 49.8, buttondown-pricing 35 pos 9.1, mailerlite-vs-kit-cost 9 pos 11.3, systemeio-pricing 5 pos 39.6, emailoctopus-pricing 4 pos 6.5 (new page, already ranking). Summary card: 22 indexed, 6 not indexed. GoatCounter: still 'No data received' (the one search click on 12-10 wasn't counted; script present on the live site, so most likely the visitor blocked gc.zgo.at).",
+      "2026-12-16: near page 1: kit monthly/billing/and price (kit-pricing, description changed 12-10), the MailerLite-vs-Kit question (description changed 12-12), ghost pro pos 7 (ghost-pricing, description 12-10) and beehiiv cost pos 14 (beehiiv-pricing; re-crawl requested 12-14) all changed within 7 days or are waiting on the 12-14 re-crawl, so no title/description edits. High-impression pages ranking worse than 40 (ghost, beehiiv) also left alone so the 12-14 re-crawl can be read cleanly.",
+      "2026-12-16: new page /cheapest-newsletter-platform-100000-subscribers.html (query 'how much does an enterprise newsletter platform cost for a list of 500,000 subscribers?' pos 8; no page covered lists above 50,000). Ranks platforms at 100,000 (free and paid), lists which have no published price at that size in our data (Kit stops at 55,000; Buttondown 100,000+ is a custom quote) and a 150,000/250,000/500,000 table. Linked from home, every pricing page and the other cheapest-at-N pages. Only one new page: other candidates (pair pages) keep landing in 'crawled - not indexed'.",
+      "2026-12-16: indexing requested by Claude (all confirmed): new 100,000 page, cheapest-1000, cheapest-5000 and cheapest-25000 (each inspected as 'URL is not on Google'; last request 11-15/11-18), and a re-crawl of systemeio-pricing (indexed; TA approved). 5 of 5 used.",
+      "For Saturday: 'beehiiv scale plan' got 5 impressions (pos 79.6); our data lists beehiiv Free, Lite and Pro only. Check whether beehiiv's pricing page still mentions a Scale plan before writing anything about it."
     ]
   },
   {
