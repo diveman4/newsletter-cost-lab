@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-12-12",
+  "verified_on": "2026-12-19",
   "currency": "USD",
   "notes": "Prices are the monthly amount shown on each vendor's public pricing page. 'annual' = monthly equivalent when billed yearly; 'monthly' = billed month-to-month. A tier value applies up to that subscriber count. null = not offered / not verified.",
   "processing": {
@@ -87,6 +87,166 @@
               55000,
               316,
               379
+            ],
+            [
+              65000,
+              366,
+              439
+            ],
+            [
+              75000,
+              416,
+              499
+            ],
+            [
+              85000,
+              466,
+              559
+            ],
+            [
+              95000,
+              516,
+              619
+            ],
+            [
+              105000,
+              566,
+              679
+            ],
+            [
+              115000,
+              616,
+              739
+            ],
+            [
+              125000,
+              666,
+              799
+            ],
+            [
+              135000,
+              716,
+              859
+            ],
+            [
+              145000,
+              766,
+              919
+            ],
+            [
+              155000,
+              816,
+              979
+            ],
+            [
+              165000,
+              866,
+              1039
+            ],
+            [
+              175000,
+              916,
+              1099
+            ],
+            [
+              185000,
+              966,
+              1159
+            ],
+            [
+              195000,
+              1016,
+              1219
+            ],
+            [
+              205000,
+              1066,
+              1279
+            ],
+            [
+              215000,
+              1116,
+              1339
+            ],
+            [
+              225000,
+              1166,
+              1399
+            ],
+            [
+              235000,
+              1216,
+              1459
+            ],
+            [
+              245000,
+              1266,
+              1519
+            ],
+            [
+              255000,
+              1316,
+              1579
+            ],
+            [
+              265000,
+              1366,
+              1639
+            ],
+            [
+              275000,
+              1416,
+              1699
+            ],
+            [
+              285000,
+              1466,
+              1759
+            ],
+            [
+              295000,
+              1516,
+              1819
+            ],
+            [
+              305000,
+              1566,
+              1879
+            ],
+            [
+              315000,
+              1616,
+              1939
+            ],
+            [
+              325000,
+              1666,
+              1999
+            ],
+            [
+              335000,
+              1716,
+              2059
+            ],
+            [
+              345000,
+              1766,
+              2119
+            ],
+            [
+              355000,
+              1816,
+              2179
+            ],
+            [
+              365000,
+              1866,
+              2239
+            ],
+            [
+              400000,
+              1916,
+              2299
             ]
           ]
         },
@@ -149,6 +309,166 @@
               55000,
               433,
               519
+            ],
+            [
+              65000,
+              493,
+              591
+            ],
+            [
+              75000,
+              553,
+              663
+            ],
+            [
+              85000,
+              613,
+              735
+            ],
+            [
+              95000,
+              673,
+              807
+            ],
+            [
+              105000,
+              733,
+              879
+            ],
+            [
+              115000,
+              783,
+              939
+            ],
+            [
+              125000,
+              833,
+              999
+            ],
+            [
+              135000,
+              883,
+              1059
+            ],
+            [
+              145000,
+              933,
+              1119
+            ],
+            [
+              155000,
+              983,
+              1179
+            ],
+            [
+              165000,
+              1033,
+              1239
+            ],
+            [
+              175000,
+              1083,
+              1299
+            ],
+            [
+              185000,
+              1133,
+              1359
+            ],
+            [
+              195000,
+              1183,
+              1419
+            ],
+            [
+              205000,
+              1316,
+              1579
+            ],
+            [
+              215000,
+              1366,
+              1639
+            ],
+            [
+              225000,
+              1416,
+              1699
+            ],
+            [
+              235000,
+              1466,
+              1759
+            ],
+            [
+              245000,
+              1516,
+              1819
+            ],
+            [
+              255000,
+              1566,
+              1879
+            ],
+            [
+              265000,
+              1616,
+              1939
+            ],
+            [
+              275000,
+              1666,
+              1999
+            ],
+            [
+              285000,
+              1716,
+              2059
+            ],
+            [
+              295000,
+              1766,
+              2119
+            ],
+            [
+              305000,
+              1816,
+              2179
+            ],
+            [
+              315000,
+              1866,
+              2239
+            ],
+            [
+              325000,
+              1916,
+              2299
+            ],
+            [
+              335000,
+              1966,
+              2359
+            ],
+            [
+              345000,
+              2016,
+              2419
+            ],
+            [
+              355000,
+              2066,
+              2479
+            ],
+            [
+              365000,
+              2116,
+              2539
+            ],
+            [
+              400000,
+              2166,
+              2599
             ]
           ]
         }
@@ -416,6 +736,56 @@
               100000,
               395.1,
               439
+            ],
+            [
+              110000,
+              440.1,
+              489
+            ],
+            [
+              120000,
+              476.1,
+              529
+            ],
+            [
+              130000,
+              503.1,
+              559
+            ],
+            [
+              140000,
+              530.1,
+              589
+            ],
+            [
+              150000,
+              557.1,
+              619
+            ],
+            [
+              160000,
+              593.1,
+              659
+            ],
+            [
+              170000,
+              629.1,
+              699
+            ],
+            [
+              180000,
+              665.1,
+              739
+            ],
+            [
+              190000,
+              701.1,
+              779
+            ],
+            [
+              200000,
+              737.1,
+              819
             ]
           ]
         },
@@ -517,6 +887,56 @@
               100000,
               440.1,
               489
+            ],
+            [
+              110000,
+              539.1,
+              599
+            ],
+            [
+              120000,
+              584.1,
+              649
+            ],
+            [
+              130000,
+              620.1,
+              689
+            ],
+            [
+              140000,
+              647.1,
+              719
+            ],
+            [
+              150000,
+              683.1,
+              759
+            ],
+            [
+              160000,
+              746.1,
+              829
+            ],
+            [
+              170000,
+              809.1,
+              899
+            ],
+            [
+              180000,
+              863.1,
+              959
+            ],
+            [
+              190000,
+              926.1,
+              1029
+            ],
+            [
+              200000,
+              1007.1,
+              1119
             ]
           ]
         }
@@ -524,6 +944,17 @@
       "affiliate_program": {
         "summary": "30% lifetime recurring commission; $100 minimum payout.",
         "source": "https://www.mailerlite.com/affiliate"
+      },
+      "discounts": {
+        "annual_pct": 10,
+        "annual_text": "We offer a variety of discounts including a 10% annual discount and a nonprofit discount, however we can only apply one discount (whichever is highest) at a time.",
+        "nonprofit_pct": 30,
+        "nonprofit_text": "Nonprofit organizations receive a 30% discount on MailerLite's paid plans. To receive the discount, indicate that you are a nonprofit during your approval application, and contact support with a document clearly showing your nonprofit status.",
+        "stacking": "Only one discount (whichever is highest) is applied at a time.",
+        "promo_code_shown": false,
+        "note": "A 26% discount code for annual plans was shown on MailerLite's pricing page until at least 2026-12-12; it was no longer shown on 2026-12-19.",
+        "source": "https://www.mailerlite.com/pricing",
+        "verified_on": "2026-12-19"
       }
     },
     {
@@ -804,7 +1235,7 @@
         {
           "name": "Pro",
           "paid_subscriptions": false,
-          "monthly_factor_note": "EmailOctopus Pro prices in USD from EmailOctopus's pricing page and its published price list (emailoctopus.com/pricing.md); yearly plans are paid a year up front. Each Pro tier includes a monthly email allowance (10,000 emails up to 1,000 subscribers, 25,000 at 2,500, then 10 emails per subscriber per month); sending more needs a larger tier. EmailOctopus Connect (its Amazon SES product) is priced separately and not shown. Above 100,000 subscribers EmailOctopus lists more tiers up to 500,000, which aren't in our tables.",
+          "monthly_factor_note": "EmailOctopus Pro prices in USD from EmailOctopus's pricing page and its published price list (emailoctopus.com/pricing.md); yearly plans are paid a year up front. Each Pro tier includes a monthly email allowance (10,000 emails up to 1,000 subscribers, 25,000 at 2,500, then 10 emails per subscriber per month); sending more needs a larger tier. EmailOctopus Connect (its Amazon SES product) is priced separately and not shown. Tiers above 100,000 go up in steps of 20,000 up to 500,000; above 500,000 EmailOctopus gives a custom quote.",
           "tiers": [
             [
               500,
@@ -925,6 +1356,106 @@
               100000,
               310,
               345
+            ],
+            [
+              120000,
+              360,
+              400
+            ],
+            [
+              140000,
+              410,
+              456
+            ],
+            [
+              160000,
+              460,
+              512
+            ],
+            [
+              180000,
+              510,
+              567
+            ],
+            [
+              200000,
+              560,
+              623
+            ],
+            [
+              220000,
+              620,
+              689
+            ],
+            [
+              240000,
+              670,
+              745
+            ],
+            [
+              260000,
+              720,
+              800
+            ],
+            [
+              280000,
+              770,
+              856
+            ],
+            [
+              300000,
+              820,
+              912
+            ],
+            [
+              320000,
+              870,
+              967
+            ],
+            [
+              340000,
+              920,
+              1023
+            ],
+            [
+              360000,
+              970,
+              1078
+            ],
+            [
+              380000,
+              1020,
+              1134
+            ],
+            [
+              400000,
+              1070,
+              1189
+            ],
+            [
+              420000,
+              1130,
+              1256
+            ],
+            [
+              440000,
+              1180,
+              1312
+            ],
+            [
+              460000,
+              1230,
+              1367
+            ],
+            [
+              480000,
+              1280,
+              1423
+            ],
+            [
+              500000,
+              1330,
+              1478
             ]
           ]
         }
@@ -934,6 +1465,16 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-19",
+      "changes": [
+        "Re-checked all prices; no changes to any price already in our tables. Kit, beehiiv, MailerLite, Ghost(Pro), Substack, systeme.io, Buttondown and EmailOctopus checked on yearly and month-to-month billing; free-plan limits unchanged.",
+        "Kit: added Kit's published prices above 55,000 subscribers, which weren't in our tables before; Kit's pricing slider lists prices up to 400,000 (above 500,000 Kit asks you to request a demo for a custom plan). Examples: Creator at 100,000 subscribers (Kit's 105,000 step) $566/month billed yearly ($679 month to month); Pro $733 ($879); Creator at 400,000 $1,916 ($2,299); Pro $2,166 ($2,599).",
+        "EmailOctopus: added its published Pro tiers above 100,000 subscribers, up to 500,000, from its pricing page and price list (e.g. 150,000: $460/month billed yearly, $512 month to month; 250,000: $720 ($800); 500,000: $1,330 ($1,478)).",
+        "MailerLite: added its published Comfort and Power prices above 100,000 subscribers, in 10,000 steps up to 200,000 (e.g. 150,000: Comfort $557.10/month billed yearly, $619 month to month; Power $683.10 ($759); 200,000: Comfort $737.10 ($819), Power $1,007.10 ($1,119)). Also recorded MailerLite's stated discounts (10% for annual billing, 30% for nonprofits, one discount at a time) for the new MailerLite discount page.",
+        "Temporary offers: MailerLite's 26% discount code for annual plans is no longer shown on its pricing page (it was never used in our tables; MailerLite still states a 10% discount for annual billing and 30% off for nonprofits). beehiiv's partner offer (14-day trial and 20% off the first 3 months) and its 'yearly billing saves up to 20%' statement are unchanged; beehiiv's pricing page lists Free, Lite, Pro and Enterprise (no 'Scale' plan). Affiliate programs re-checked (Kit, beehiiv, systeme.io): no changes."
+      ]
+    },
     {
       "date": "2026-12-12",
       "changes": [

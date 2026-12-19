@@ -1,5 +1,340 @@
 [
   {
+    "date": "2026-12-19",
+    "data_range": "Search Console data through 2026-12-17. Last 7 days = 2026-12-11 to 2026-12-17; last 28 days = 2026-11-20 to 2026-12-17.",
+    "clicks_7d": 0,
+    "impressions_7d": 220,
+    "ctr_7d": 0.0,
+    "avg_position_7d": 32.5,
+    "clicks_28d": 1,
+    "impressions_28d": 1190,
+    "ctr_28d": 0.1,
+    "avg_position_28d": 32.2,
+    "top_queries": [
+      {
+        "query": "ghost pricing",
+        "clicks": 0,
+        "impressions": 19,
+        "ctr": 0.0,
+        "position": 52.3
+      },
+      {
+        "query": "mailerlite pricing",
+        "clicks": 0,
+        "impressions": 13,
+        "ctr": 0.0,
+        "position": 57.5
+      },
+      {
+        "query": "kit pricing",
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0.0,
+        "position": 41.1
+      },
+      {
+        "query": "beehiiv pricing",
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0.0,
+        "position": 58.3
+      },
+      {
+        "query": "convertkit pricing",
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0.0,
+        "position": 66.0
+      },
+      {
+        "query": "systeme.io pricing",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0.0,
+        "position": 47.9
+      },
+      {
+        "query": "how does mailerlite compare to kit on pricing?",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0.0,
+        "position": 8.1
+      },
+      {
+        "query": "systeme io pricing",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0.0,
+        "position": 61.5
+      },
+      {
+        "query": "mailer lite discounts",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0.0,
+        "position": 77.7
+      },
+      {
+        "query": "ghost subscription",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0.0,
+        "position": 57.0
+      }
+    ],
+    "other_queries_7d": [
+      "test newsletter (2, pos 78)",
+      "kit ki toolbox budget (1, pos 6)",
+      "how much does an enterprise newsletter platform cost for a list of 500,000 subscribers? (1, pos 8)",
+      "ghost pro (1, pos 9)",
+      "kit monthly (1, pos 11)",
+      "kit billing (1, pos 12)",
+      "gobundance cost (1, pos 46)",
+      "buttondown pricing (1, pos 47)",
+      "ghost plans (1, pos 49)",
+      "price for kit (1, pos 50)",
+      "beehiiv pricing plans (1, pos 51)",
+      "ghost subscriptions (1, pos 51)",
+      "kit pricing plans (1, pos 53)",
+      "down pricing (1, pos 54)",
+      "pricing kit (1, pos 59)",
+      "kit plan (1, pos 63)",
+      "mailerlite cost (1, pos 66)",
+      "kit premium (1, pos 83)",
+      "whats the pricing for each (1, pos 83)",
+      "mailerlite price (1, pos 96)"
+    ],
+    "query_count_7d": 30,
+    "top_pages": [
+      {
+        "page": "/kit-pricing.html",
+        "clicks": 0,
+        "impressions": 72,
+        "ctr": 0.0,
+        "position": 31.3
+      },
+      {
+        "page": "/ghost-pricing.html",
+        "clicks": 0,
+        "impressions": 40,
+        "ctr": 0.0,
+        "position": 37.6
+      },
+      {
+        "page": "/buttondown-pricing.html",
+        "clicks": 0,
+        "impressions": 28,
+        "ctr": 0.0,
+        "position": 11.2
+      },
+      {
+        "page": "/mailerlite-pricing.html",
+        "clicks": 0,
+        "impressions": 22,
+        "ctr": 0.0,
+        "position": 53.2
+      },
+      {
+        "page": "/beehiiv-pricing.html",
+        "clicks": 0,
+        "impressions": 20,
+        "ctr": 0.0,
+        "position": 44.0
+      },
+      {
+        "page": "/systemeio-pricing.html",
+        "clicks": 0,
+        "impressions": 13,
+        "ctr": 0.0,
+        "position": 49.2
+      },
+      {
+        "page": "/emailoctopus-pricing.html",
+        "clicks": 0,
+        "impressions": 11,
+        "ctr": 0.0,
+        "position": 7.3
+      },
+      {
+        "page": "/mailerlite-vs-kit-cost.html",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0.0,
+        "position": 12.2
+      },
+      {
+        "page": "/newsletter-pricing-data.html",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0.0,
+        "position": 9.5
+      },
+      {
+        "page": "/hands-on-tests.html",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0.0,
+        "position": 78.0
+      },
+      {
+        "page": "/about.html",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0.0,
+        "position": 5.0
+      },
+      {
+        "page": "/kit-vs-beehiiv-cost.html",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0.0,
+        "position": 26.0
+      }
+    ],
+    "top_pages_28d": [
+      {
+        "page": "/kit-pricing.html",
+        "clicks": 1,
+        "impressions": 340,
+        "position": 21.4
+      },
+      {
+        "page": "/ghost-pricing.html",
+        "clicks": 0,
+        "impressions": 325,
+        "position": 28.4
+      },
+      {
+        "page": "/beehiiv-pricing.html",
+        "clicks": 0,
+        "impressions": 178,
+        "position": 35.9
+      },
+      {
+        "page": "/systemeio-pricing.html",
+        "clicks": 0,
+        "impressions": 109,
+        "position": 56.3
+      },
+      {
+        "page": "/mailerlite-pricing.html",
+        "clicks": 0,
+        "impressions": 101,
+        "position": 57.3
+      },
+      {
+        "page": "/buttondown-pricing.html",
+        "clicks": 0,
+        "impressions": 57,
+        "position": 10.2
+      },
+      {
+        "page": "/mailerlite-vs-kit-cost.html",
+        "clicks": 0,
+        "impressions": 42,
+        "position": 48.9
+      },
+      {
+        "page": "/emailoctopus-pricing.html",
+        "clicks": 0,
+        "impressions": 11,
+        "position": 7.3
+      },
+      {
+        "page": "/newsletter-pricing-data.html",
+        "clicks": 0,
+        "impressions": 8,
+        "position": 20.8
+      },
+      {
+        "page": "/kit-vs-beehiiv-cost.html",
+        "clicks": 0,
+        "impressions": 7,
+        "position": 30.0
+      }
+    ],
+    "index_status": {
+      "report_updated": "2026-12-14",
+      "indexed_count": 22,
+      "indexed": [
+        "/beehiiv-pricing.html",
+        "/kit-pricing.html",
+        "/mailerlite-pricing.html",
+        "/ghost-pricing.html",
+        "/emailoctopus-pricing.html",
+        "/contact.html",
+        "/buttondown-pricing.html",
+        "/newsletter-pricing-data.html",
+        "/disclosure.html",
+        "/about.html",
+        "/changelog.html",
+        "/privacy.html",
+        "/beehiiv-discount.html",
+        "/hands-on-tests.html",
+        "/mailerlite-vs-beehiiv-cost.html",
+        "/methodology.html",
+        "/mailerlite-vs-kit-cost.html",
+        "/guides/choose-your-first-newsletter-platform.html",
+        "/systemeio-pricing.html",
+        "/",
+        "/kit-vs-beehiiv-cost.html",
+        "/substack-fees.html"
+      ],
+      "not_indexed_count": 6,
+      "not_indexed": [
+        {
+          "url": "/ghost-vs-kit-cost.html",
+          "reason": "Crawled - currently not indexed",
+          "last_crawl": "2026-12-10"
+        },
+        {
+          "url": "/beehiiv-vs-systemeio-cost.html",
+          "reason": "Crawled - currently not indexed",
+          "last_crawl": "2026-12-10"
+        },
+        {
+          "url": "/kit-vs-substack-cost.html",
+          "reason": "Crawled - currently not indexed",
+          "last_crawl": "2026-12-06"
+        },
+        {
+          "url": "/substack-vs-beehiiv-cost.html",
+          "reason": "Crawled - currently not indexed",
+          "last_crawl": "2026-12-05"
+        },
+        {
+          "url": "/kit-vs-systemeio-cost.html",
+          "reason": "Crawled - currently not indexed",
+          "last_crawl": "2026-11-25"
+        },
+        {
+          "url": "/ghost-vs-beehiiv-cost.html",
+          "reason": "Crawled - currently not indexed",
+          "last_crawl": "2026-11-21"
+        }
+      ],
+      "not_indexed_note": "Newly indexed since last week: /emailoctopus-pricing.html (crawled 12-12). kit, beehiiv, mailerlite and ghost pricing pages re-crawled 12-15 after the 12-14 requests. Not in either list yet: free-plans, cheapest-1000/5000/10000/25000/50000/100000. All 6 'crawled - not indexed' pages are two-platform comparison pages."
+    },
+    "sitemap": "/sitemap.xml (submitted 2026/12/12) and /sitemap.txt (submitted 2026/12/14): both still 'Couldn't fetch' (取得できませんでした), 0 discovered pages, no last-read date.",
+    "goatcounter": {
+      "visits_7d": 0,
+      "top_pages": [],
+      "referrers": [],
+      "clicks": [],
+      "note": "Dashboard still shows 'No data received' (logged in as TA). Consistent with 0 search clicks in the last 7 days."
+    },
+    "indexing_requested": [],
+    "actions": [
+      "Week vs last week (7d): impressions 312 -> 220, avg position 28.7 -> 32.5, clicks 0 -> 0. 28d: 986 -> 1,190 impressions, 1 click (12-10, 'kit payment plans'). Indexed pages 21 -> 22 (/emailoctopus-pricing.html).",
+      "Prices re-checked 2026-12-19 in the browser (Kit, beehiiv, MailerLite, Ghost(Pro), Substack, systeme.io, Buttondown, EmailOctopus; yearly and month-to-month): no change to any price already in our tables. Added published tiers we didn't have: Kit 65,000-400,000 (Creator and Pro), MailerLite 110,000-200,000 (Comfort and Power), EmailOctopus 120,000-500,000. MailerLite's 26% annual discount code is no longer shown. beehiiv's pricing page lists no 'Scale' plan (query 'beehiiv scale plan' from last week): nothing written about it. Affiliate programs unchanged.",
+      "Revenue signal: none (GoatCounter no data, 0 clicks), so no CTA changes.",
+      "Near page 1 (pos <=20, CTR <2%): 'how does mailerlite compare to kit on pricing?' pos 10 -> 8.1 (7 impressions) and /mailerlite-vs-kit-cost.html page position 35.7 -> 12.2 after the 12-12 description rewrite: positive, left alone (changed last week). 'ghost pro' pos 9 -> /ghost-pricing.html (title already starts 'Ghost Pro Pricing'); 'kit monthly' 11 / 'kit billing' 12 -> /kit-pricing.html (description already gives yearly vs monthly prices): wording already matches, no rewrite. 'how much does an enterprise newsletter platform cost for a list of 500,000 subscribers?' pos 8: answered better by the new Kit/MailerLite/EmailOctopus tiers on the 100,000 page (it now lists 500,000 prices for EmailOctopus and how far Kit, beehiiv and MailerLite go). 'kit ki toolbox budget', 'gobundance cost', 'test newsletter' ignored (unrelated).",
+      "Effect of 12-14 re-crawls (crawled 12-15): kit-pricing 105 -> 72 impressions, position 26.6 -> 31.3; ghost-pricing 74 -> 40, 39.8 -> 37.6; beehiiv-pricing 90 -> 20, 25.9 -> 44.0; mailerlite-pricing 0 -> 22 impressions (pos 53.2) after the 12-12 title rewrite. Too early to judge (data only to 12-17). Lower-competition single-platform guides keep doing best: emailoctopus-pricing pos 7.3 (11 impressions in its first week), buttondown-pricing 11.2 (28).",
+      "New page /mailerlite-discount.html (query 'mailer lite discounts', 3 impressions, pos 77.7; no page covered MailerLite discounts). Built from MailerLite's own pricing page: no promo code shown, 10% annual discount, 30% nonprofit discount, one discount at a time; savings tables for Comfort and Power and the cheapest alternative at each size; FAQ with FAQPage markup. Linked from home and /mailerlite-pricing.html. MailerLite has no affiliate link. Only one new page this week (quality over quantity; pair pages keep landing in 'crawled - not indexed').",
+      "100,000-subscribers page: 'most platforms stop at 100,000' sentence replaced by a data-driven list (now: Buttondown and Ghost(Pro) stop at or before 100,000; Kit to 400,000, beehiiv to 250,000, MailerLite to 200,000; Substack, systeme.io, EmailOctopus have a 500,000 price)."
+    ]
+  },
+  {
     "date": "2026-12-12",
     "data_range": "Search Console data through 2026-12-09. Last 7 days = 2026-12-03 to 2026-12-09; last 28 days = 2026-11-12 to 2026-12-09.",
     "clicks_7d": 0,

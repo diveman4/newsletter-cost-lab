@@ -316,6 +316,7 @@ def build(base):
 <li><a href="beehiiv-pricing.html">beehiiv pricing explained</a>: Free, Lite and Pro at every list size</li>
 <li><a href="beehiiv-discount.html">beehiiv discount and promo codes</a>: what actually lowers the price</li>
 <li><a href="mailerlite-pricing.html">MailerLite pricing explained</a>: Free, Comfort and Power at every list size</li>
+<li><a href="mailerlite-discount.html">MailerLite discount and promo codes</a>: 10% yearly, 30% nonprofit, and what each saves</li>
 <li><a href="ghost-pricing.html">Ghost(Pro) pricing explained</a>: Starter, Publisher and Business at every list size</li>
 <li><a href="systemeio-pricing.html">systeme.io pricing explained</a>: Free, Startup, Webinar and Unlimited by contact count</li>
 <li><a href="buttondown-pricing.html">Buttondown pricing explained</a>: free plan and every paid tier by subscriber count</li>
@@ -1278,7 +1279,7 @@ def build(base):
     pricing_page("mailerlite", "mailerlite-pricing.html",
                  title=f"MailerLite Pricing {_yr}: Free, Comfort and Power Plans by Subscriber Count",
                  desc=f"MailerLite plans and prices: free up to {_ml['free_plan']['max_subscribers']:,} subscribers, then " + " and ".join(f"{pl['name']} from {money(pl['tiers'][0][1])}/month billed yearly ({money(pl['tiers'][0][2])} monthly)" for pl in _ml["plans"]) + f", with the price at every list size up to {_ml_top:,} subscribers. Verified {DATA['verified_on']}.",
-                 faq=True)
+                 extra_related='<li><a href="mailerlite-discount.html">MailerLite discount and promo codes: what actually lowers the price</a></li>\n', faq=True)
     _g = P["ghost"]
     _g_nopaid = [pl["name"] for pl in _g["plans"] if not pl["paid_subscriptions"]]
     _g_paid = [pl["name"] for pl in _g["plans"] if pl["paid_subscriptions"]]
@@ -1378,6 +1379,83 @@ def build(base):
 """
         pages.append(("beehiiv-discount.html", f"beehiiv Discount, Coupon and Promo Codes ({DATA['verified_on'][:4]}): What Actually Saves Money",
                       f"No beehiiv promo code was shown on beehiiv's pricing page. What does save money: the free plan up to {_bf:,} subscribers, yearly billing, and beehiiv's {_pct}%-off-{_mon}-months partner referral offer, with the savings at each list size. Checked {_ro['verified_on']}.", body, None))
+
+    # ---- MailerLite discounts (numbers from platforms.json: tiers and mailerlite.discounts)
+    _ml = P["mailerlite"]
+    _mld = _ml.get("discounts")
+    if _mld:
+        _mlf = _ml["free_plan"]["max_subscribers"]
+        _np, _ap = _mld["nonprofit_pct"], _mld["annual_pct"]
+        _mlc = next(pl for pl in _ml["plans"] if pl["name"] == "Comfort")
+        _mlp = next(pl for pl in _ml["plans"] if pl["name"] == "Power")
+        def _ml_rows(pl, sizes):
+            r = ""
+            for s_, y_, m_ in [t for t in pl["tiers"] if t[0] in sizes]:
+                npm = m_ * (1 - _np / 100)
+                r += (f"<tr><td>{s_:,}</td><td>{money(m_)}</td><td>{money(y_)}</td><td>{money((m_ - y_) * 12)}</td>"
+                      f"<td>{money(npm)}</td><td>{money((m_ - npm) * 12)}</td></tr>")
+            return r
+        c_rows = _ml_rows(_mlc, (500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 200000))
+        pw_rows = _ml_rows(_mlp, (1000, 5000, 10000, 25000, 50000, 100000))
+        alt_rows = ""
+        for s_ in (1000, 5000, 10000, 25000, 50000, 100000):
+            c = cost(_ml, s_)
+            o = cheapest_other(_ml, s_)
+            if "total" in c and o:
+                alt_rows += f"<tr><td>{s_:,}</td><td>{money(c['total'])}<small>{html.escape(c['plan'])}</small></td><td>{html.escape(o[0]['name'])} {html.escape(o[1]['plan'])}: {money(o[1]['total'])}</td></tr>"
+        c1 = next(t for t in _mlc["tiers"] if t[0] == 1000)
+        c10 = next(t for t in _mlc["tiers"] if t[0] == 10000)
+        _ml_faq = [
+            ("Is there a MailerLite promo code?",
+             f"MailerLite's pricing page showed no promo or coupon code when we checked on {_mld['verified_on']}. {_mld['note']} The discounts MailerLite states on its pricing page are {_ap}% for annual billing and {_np}% for nonprofits."),
+            ("How much does MailerLite's annual discount save?",
+             f"Annual billing is {_ap}% cheaper. Comfort at {c1[0]:,} subscribers is {money(c1[1])}/month billed yearly instead of {money(c1[2])}, which saves {money((c1[2] - c1[1]) * 12)} a year; at {c10[0]:,} subscribers it's {money(c10[1])} instead of {money(c10[2])}, saving {money((c10[2] - c10[1]) * 12)} a year."),
+            ("Does MailerLite have a nonprofit discount?",
+             f"Yes. MailerLite says nonprofit organizations get {_np}% off its paid plans, after applying as a nonprofit and sending support a document that shows nonprofit status."),
+            ("Can I combine MailerLite discounts?",
+             f"No. MailerLite's pricing FAQ says it applies one discount at a time, whichever is highest. So a nonprofit gets {_np}% instead of the {_ap}% annual discount, not both."),
+            ("Is MailerLite free?",
+             f"Up to a point. {_ml['free_plan']['summary']} Above {_mlf:,} subscribers you need a paid plan (Comfort or Power)."),
+        ]
+        _ml_faq_html = "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in _ml_faq)
+        _ml_faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _ml_faq]}
+        body = f"""
+<h1>MailerLite discounts and promo codes: what actually lowers the price</h1>
+<p class="lede">Before you upgrade from MailerLite's free plan, here is every discount MailerLite's own pricing page stated when we checked on {html.escape(_mld['verified_on'])}, and how much each one saves at your list size. Every price comes from MailerLite's <a href="{html.escape(_ml['pricing_url'])}" rel="noopener" target="_blank">pricing page</a>.</p>
+{disclosure_box('')}
+<div class="answer"><p><strong>Is there a MailerLite discount code?</strong> MailerLite's pricing page showed no promo code when we checked. The ways to pay less are: stay on the free plan (up to {_mlf:,} subscribers), pay yearly ({_ap}% off), or, if you're a nonprofit, MailerLite's {_np}% nonprofit discount. MailerLite applies only one discount at a time, whichever is highest.</p></div>
+<h2>The short version</h2>
+<ul>
+<li><strong>Free plan:</strong> {html.escape(_ml['free_plan']['summary'])} Under {_mlf:,} subscribers the cheapest MailerLite is $0.</li>
+<li><strong>Annual billing ({_ap}% off):</strong> MailerLite's pricing FAQ says: &ldquo;{html.escape(_mld['annual_text'])}&rdquo; Comfort at {c1[0]:,} subscribers is {money(c1[1])}/month billed yearly instead of {money(c1[2])}.</li>
+<li><strong>Nonprofits ({_np}% off):</strong> {html.escape(_mld['nonprofit_text'])}</li>
+<li><strong>Promo codes:</strong> {html.escape(_mld['note'])} We only list offers shown on MailerLite's own pages; we can't vouch for codes posted elsewhere.</li>
+</ul>
+<h2>What each discount saves on MailerLite Comfort</h2>
+<div class="scroll"><table class="grid-table"><thead><tr><th>Subscribers up to</th><th>Monthly price</th><th>Annual billing (per month)</th><th>Annual billing saves / year</th><th>Nonprofit price (per month, {_np}% off)</th><th>Nonprofit saves / year</th></tr></thead><tbody>{c_rows}</tbody></table></div>
+<p class="fine">Nonprofit prices are calculated as {_np}% off the month-to-month price, because MailerLite applies only one discount at a time and the {_np}% is the higher one. MailerLite's page doesn't say whether the nonprofit price is billed monthly or yearly, so confirm with MailerLite. Taxes not included.</p>
+<h2>Same numbers for MailerLite Power</h2>
+<div class="scroll"><table class="grid-table"><thead><tr><th>Subscribers up to</th><th>Monthly price</th><th>Annual billing (per month)</th><th>Annual billing saves / year</th><th>Nonprofit price (per month)</th><th>Nonprofit saves / year</th></tr></thead><tbody>{pw_rows}</tbody></table></div>
+<h2>Is MailerLite the cheapest option at your size?</h2>
+<p>A discount matters less than picking the right platform. For a free newsletter on yearly billing, here is MailerLite's cheapest plan next to the cheapest plan on any other platform we track (Substack excluded):</p>
+<div class="scroll"><table class="grid-table"><thead><tr><th>Subscribers</th><th>{platform_link(_ml)}</th><th>Cheapest elsewhere</th></tr></thead><tbody>{alt_rows}</tbody></table></div>
+<p class="fine">Plans differ in features, so the cheapest price isn't automatically the best fit. Every platform's price at any list size: <a href="index.html">cost calculator</a>.</p>
+{cta(_ml, DATA['verified_on'])}
+<h2>Questions</h2>
+{_ml_faq_html}
+<h2>Related</h2>
+<ul>
+<li><a href="mailerlite-pricing.html">MailerLite pricing explained</a>: Free, Comfort and Power at every list size</li>
+{"".join(f'<li><a href="{f}">{html.escape(t)} cost compared</a></li>' for f, t in COMPARISONS if "mailerlite" in f)}
+<li><a href="beehiiv-discount.html">beehiiv discount and promo codes</a></li>
+<li><a href="free-plans.html">Free plans compared</a></li>
+<li><a href="changelog.html">Price change log</a></li>
+</ul>
+<p>We haven't run hands-on tests of MailerLite, so this page covers published prices and MailerLite's published discounts only.</p>
+"""
+        pages.append(("mailerlite-discount.html", f"MailerLite Discount and Promo Codes ({DATA['verified_on'][:4]}): {_ap}% Yearly, {_np}% Nonprofit, and What Each Saves",
+                      f"No MailerLite promo code was shown on its pricing page. What does save money: the free plan up to {_mlf:,} subscribers, {_ap}% off with annual billing and {_np}% off for nonprofits (one discount at a time), with the savings at each list size. Checked {_mld['verified_on']}.", body, _ml_faq_ld))
 
     # ---- cheapest at 10,000 subscribers
     def rank_rows(s, paid=0, price=0, billing="annual", include_substack=True):
@@ -1492,7 +1570,7 @@ def build(base):
     _big_rows = "".join(f"<tr><td>{platform_link(q)}</td>" + "".join(f"<td>{_bigcell(q, n)}</td>" for n in _big[1:]) + "</tr>"
                         for q in sorted(DATA["platforms"], key=lambda q: (cost(q, 500000).get("total", 1e9), cost(q, 250000).get("total", 1e9), cost(q, 150000).get("total", 1e9), q["name"].lower())))
     _with500 = [q for q in DATA["platforms"] if "total" in cost(q, 500000)]
-    _bp = P["beehiiv"]["plans"][-1]
+    _upto = sorted([q for q in DATA["platforms"] if q not in _with500 and _top(q) > 100000], key=lambda q: -_top(q))
     _extra100 = f"""
 <h2>Not in the 100,000 tables</h2>
 <ul>
@@ -1501,7 +1579,7 @@ def build(base):
 </ul>
 
 <h2>Bigger than 100,000: what our data shows at 150,000, 250,000 and 500,000</h2>
-<p>In our data, most platforms' published prices stop at or before 100,000 subscribers. Above that, {html.escape(names_and([q['name'] for q in _with500]))} {'have' if len(_with500) > 1 else 'has'} a published price at 500,000, and beehiiv's {html.escape(_bp['name'])} plan has published tiers up to {_bp['tiers'][-1][0]:,} subscribers.</p>
+<p>In our data, the published prices of {html.escape(names_and([q['name'] for q in sorted(DATA['platforms'], key=lambda q: q['name'].lower()) if q['id'] != 'substack' and 'total' not in cost(q, 150000)]))} stop at or before 100,000 subscribers. Above that, {html.escape(names_and([q['name'] for q in _with500]))} {'have' if len(_with500) > 1 else 'has'} a published price at 500,000{(", and " + html.escape(names_and([f"{q['name']}'s published prices go up to {_top(q):,} subscribers" for q in _upto]))) if _upto else ""}.</p>
 <div class="scroll"><table class="grid-table"><thead><tr><th>Platform</th><th>150,000</th><th>250,000</th><th>500,000</th></tr></thead><tbody>{_big_rows}</tbody></table></div>
 <p class="fine">Free newsletter, yearly billing, plan price only. "No published price in our data" means we have no price for that list size from the vendor's pricing page (last checked {DATA['verified_on']}); it doesn't mean the platform can't handle the list. At these sizes, sending limits, deliverability support and contract terms matter as much as the list price, so ask each vendor for a quote too.</p>
 """
