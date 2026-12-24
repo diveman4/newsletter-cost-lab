@@ -1300,7 +1300,12 @@ def build(base):
                  f"\"No limit\" is the {_s_unl} plan, which has no contact cap. "
                  "The free plan also includes funnels, courses and checkout, so you're not paying for email alone. "
                  "Payment processor fees still apply; the fee above assumes Stripe's standard US rate.",
-                 size_labels={_s_cap: "No limit"}, unit="contacts", faq=True)
+                 size_labels={_s_cap: "No limit"}, unit="contacts", faq=True,
+                 title=f"systeme.io Pricing & Plans {_yr}: Free, " + ", ".join(pl["name"] for pl in _s["plans"][:-1]) + f" and {_s['plans'][-1]['name']} Prices by Contact Count",
+                 desc=f"How much systeme.io costs: free up to {_s['free_plan']['max_subscribers']:,} contacts, then "
+                      + "; ".join(f"{pl['name']} {money(pl['tiers'][0][1])}/month billed yearly ({money(pl['tiers'][0][2])} monthly) "
+                                  + ("with no contact cap" if pl["tiers"][0][0] == _s_cap else f"for up to {pl['tiers'][0][0]:,} contacts") for pl in _s["plans"])
+                      + f". {_s['fee_model']['pct']}% systeme.io transaction fee (payment processor fees still apply). Verified {DATA['verified_on']}.")
     _bd = P["buttondown"]
     _bd_top = max(t[0] for pl in _bd["plans"] for t in pl["tiers"])
     pricing_page("buttondown", "buttondown-pricing.html",
