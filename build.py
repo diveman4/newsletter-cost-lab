@@ -1106,7 +1106,7 @@ def build(base):
                 best = (q, c)
         return best
 
-    def pricing_page(pid, fname, extra_note="", size_labels=None, unit="subscribers", title=None, desc=None, extra_related="", faq=False):
+    def pricing_page(pid, fname, extra_note="", size_labels=None, unit="subscribers", title=None, desc=None, extra_related="", faq=False, extra_html=""):
         size_labels = size_labels or {}
         p = P[pid]
         fp = p["free_plan"]
@@ -1246,7 +1246,7 @@ def build(base):
 <p>For a free newsletter on yearly billing, here is {html.escape(p['name'])}'s cheapest option next to the cheapest option on any other platform we track (Substack excluded, since it's free until you charge):</p>
 <div class="scroll"><table class="grid-table"><thead><tr><th>Subscribers</th><th>{platform_link(p)}</th><th>Cheapest elsewhere</th></tr></thead><tbody>{cmp_rows}</tbody></table></div>
 <p class="fine">Plans differ in features, so the cheapest price isn't automatically the best fit. Run your own numbers, including paid subscribers, in the <a href="index.html">cost calculator</a>.</p>
-{faq_html}{cta(p, DATA['verified_on'])}
+{extra_html}{faq_html}{cta(p, DATA['verified_on'])}
 <h2>Related</h2>
 <ul>
 {"".join(f'<li><a href="{f}">{html.escape(t)} cost compared</a></li>' for f, t in COMPARISONS if f != "substack-fees.html" and p["id"] in f.replace("-cost.html", "").split("-vs-"))}
@@ -1276,10 +1276,49 @@ def build(base):
                  extra_related='<li><a href="beehiiv-discount.html">beehiiv discount and promo codes: what actually lowers the price</a></li>\n', faq=True)
     _ml = P["mailerlite"]
     _ml_top = max(t[0] for pl in _ml["plans"] for t in pl["tiers"])
+    # MailerLite extras (queries "mailerlite pricing comparison", "mailerlite pricing plans", "mailerlite plans"):
+    # every tracked platform at the same sizes, and what Power costs over Comfort. Numbers only from platforms.json.
+    _mlc_sizes = [1000, 2500, 5000, 10000, 25000, 50000]
+    _mlc_ref = 10000
+    _mlc = []
+    for q in DATA["platforms"]:
+        if q["id"] == "substack":
+            continue
+        cs = [cost(q, s) for s in _mlc_sizes]
+        ref = cost(q, _mlc_ref)
+        _mlc.append((ref.get("total", float("inf")), q["name"].lower(), q, cs))
+    _mlc.sort(key=lambda r: (r[0], r[1]))
+    _mlc_rows = "".join(
+        f"<tr><td>{('<strong>' + platform_link(q) + '</strong>') if q['id'] == 'mailerlite' else platform_link(q)}</td>"
+        + "".join(f"<td>{money(c['total'])}<small>{html.escape(c['plan'])}</small></td>" if "total" in c else "<td>–</td>" for c in cs)
+        + "</tr>" for _, _, q, cs in _mlc)
+    _mlc_pos = [r[2]["id"] for r in _mlc].index("mailerlite") + 1
+    _ml_c = next(pl for pl in _ml["plans"] if pl["name"] == "Comfort")
+    _ml_p = next(pl for pl in _ml["plans"] if pl["name"] == "Power")
+    _gap_rows, _gaps = "", []
+    for gs in [1000, 5000, 10000, 25000, 50000, 100000, 150000, 200000]:
+        cy, py = tier_price(_ml_c, gs, 1), tier_price(_ml_p, gs, 1)
+        cm, pm = tier_price(_ml_c, gs, 2), tier_price(_ml_p, gs, 2)
+        if None in (cy, py, cm, pm):
+            continue
+        _gaps.append(py - cy)
+        _gap_rows += (f"<tr><td>{gs:,}</td><td>{money(cy)}</td><td>{money(py)}</td><td>+{money(py - cy)}/mo<small>+{money((py - cy) * 12)}/yr</small></td>"
+                      f"<td>+{money(pm - cm)}/mo</td></tr>")
+    _ml_extra = f"""
+<h2>MailerLite pricing comparison: every platform at the same list size</h2>
+<p>Cheapest plan on each platform for a free newsletter, billed yearly, sorted by the price at {_mlc_ref:,} subscribers. At {_mlc_ref:,} subscribers MailerLite is number {_mlc_pos} of {len(_mlc)} here.</p>
+<div class="scroll"><table class="grid-table"><thead><tr><th>Platform</th>{"".join(f"<th>{s:,}</th>" for s in _mlc_sizes)}</tr></thead><tbody>{_mlc_rows}</tbody></table></div>
+<p class="fine">Monthly equivalent of yearly billing; the plan name is under each price. "–" means no plan for that list size in our data. Substack isn't in the table because it's $0 at any size until you charge readers (then it takes {P['substack']['fee_model']['pct']:g}%). systeme.io counts contacts, not only subscribers. Side-by-side pages: <a href="mailerlite-vs-kit-cost.html">MailerLite vs Kit</a>, <a href="mailerlite-vs-beehiiv-cost.html">MailerLite vs beehiiv</a>.</p>
+<h2>Comfort or Power: what the upgrade costs</h2>
+<p>MailerLite has two paid plans. Power costs {money(min(_gaps))} to {money(max(_gaps))} a month more than Comfort on yearly billing at the list sizes below. What Power adds is listed on <a href="{html.escape(_ml['pricing_url'])}" rel="noopener" target="_blank">MailerLite's pricing page</a>.</p>
+<div class="scroll"><table class="grid-table"><thead><tr><th>Subscribers</th><th>Comfort<br><small>yearly</small></th><th>Power<br><small>yearly</small></th><th>Power costs more by<br><small>yearly billing</small></th><th>Gap<br><small>monthly billing</small></th></tr></thead><tbody>{_gap_rows}</tbody></table></div>
+<p class="fine">"Yearly" is the monthly equivalent when billed yearly. For the 10% yearly discount and the 30% nonprofit discount, see <a href="mailerlite-discount.html">MailerLite discounts</a>.</p>
+"""
     pricing_page("mailerlite", "mailerlite-pricing.html",
                  title=f"MailerLite Pricing {_yr}: Free, Comfort and Power Plans by Subscriber Count",
                  desc=f"MailerLite plans and prices: free up to {_ml['free_plan']['max_subscribers']:,} subscribers, then " + " and ".join(f"{pl['name']} from {money(pl['tiers'][0][1])}/month billed yearly ({money(pl['tiers'][0][2])} monthly)" for pl in _ml["plans"]) + f", with the price at every list size up to {_ml_top:,} subscribers. Verified {DATA['verified_on']}.",
-                 extra_related='<li><a href="mailerlite-discount.html">MailerLite discount and promo codes: what actually lowers the price</a></li>\n', faq=True)
+                 extra_related='<li><a href="mailerlite-discount.html">MailerLite discount and promo codes: what actually lowers the price</a></li>\n', faq=True,
+                 extra_html=_ml_extra)
     _g = P["ghost"]
     _g_nopaid = [pl["name"] for pl in _g["plans"] if not pl["paid_subscriptions"]]
     _g_paid = [pl["name"] for pl in _g["plans"] if pl["paid_subscriptions"]]
