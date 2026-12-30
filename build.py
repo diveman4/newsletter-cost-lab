@@ -258,6 +258,7 @@ def build(base):
                    ("ghost-vs-beehiiv-cost.html", "Ghost(Pro) vs beehiiv"), ("mailerlite-vs-beehiiv-cost.html", "MailerLite vs beehiiv"),
                    ("kit-vs-systemeio-cost.html", "Kit vs systeme.io"), ("substack-vs-beehiiv-cost.html", "Substack vs beehiiv"), ("kit-vs-substack-cost.html", "Kit vs Substack"),
                    ("ghost-vs-kit-cost.html", "Ghost(Pro) vs Kit"), ("beehiiv-vs-systemeio-cost.html", "beehiiv vs systeme.io"),
+                   ("mailerlite-vs-systemeio-cost.html", "MailerLite vs systeme.io"),
                    ("substack-fees.html", "Substack vs beehiiv and Ghost (fees)")]
 
 
@@ -336,6 +337,7 @@ def build(base):
 <li><a href="kit-vs-substack-cost.html">Kit vs Substack cost: fees for free and paid newsletters</a></li>
 <li><a href="ghost-vs-kit-cost.html">Ghost(Pro) vs Kit cost for free and paid newsletters</a></li>
 <li><a href="beehiiv-vs-systemeio-cost.html">beehiiv vs systeme.io cost for free and paid newsletters</a></li>
+<li><a href="mailerlite-vs-systemeio-cost.html">MailerLite vs systeme.io cost at every list size</a> (with MailerLite's nonprofit discount)</li>
 <li><a href="substack-fees.html">Substack fees vs flat-price plans</a></li>
 <li><a href="newsletter-pricing-data.html">All prices as a free CSV/JSON download</a> (updated weekly)</li>
 </ul>
@@ -1088,6 +1090,80 @@ def build(base):
               title="beehiiv vs systeme.io Cost for Free and Paid Newsletters (" + DATA["verified_on"][:4] + ")",
               desc=f"beehiiv vs systeme.io prices from 1,000 to 100,000 subscribers: free plan limits ({_bs_free:,} vs {_sy_free2:,}), which one lets you charge readers for free, and the yearly cost gap. Prices verified {DATA['verified_on']}.",
               extra_html=_bs_extra, jsonld=_faq_ld(_bs_qa))
+
+    # ---- MailerLite vs systeme.io (queries: MailerLite and systeme.io pricing clusters; all numbers from platforms.json)
+    _mx, _sx = P["mailerlite"], P["systemeio"]
+    _mx_free, _sx_free = _mx["free_plan"]["max_subscribers"], _sx["free_plan"]["max_subscribers"]
+    _mxd = _mx["discounts"]
+    _mx_np, _mx_ap = _mxd["nonprofit_pct"], _mxd["annual_pct"]
+    _sx_cap = max(t[0] for pl in _sx["plans"] for t in pl["tiers"])
+    _sx_unl = next(pl for pl in _sx["plans"] if any(t[0] == _sx_cap for t in pl["tiers"]))
+    _mx_comfort = next(pl for pl in _mx["plans"] if pl["name"] == "Comfort")
+    _mx_top = max(t[0] for t in _mx_comfort["tiers"])
+    _ms_sizes = [1000, 2000, 2500, 5000, 10000, 25000, 50000, 100000, 200000]
+    _ms_rows, _ms_m_cheaper, _ms_np_cheaper = "", [], []
+    for s in _ms_sizes:
+        my, sy = cost(_mx, s), cost(_sx, s)
+        mm = cost(_mx, s, billing="monthly")
+        if "total" not in my or "total" not in sy or "total" not in mm:
+            continue
+        np_price = round(mm["total"] * (1 - _mx_np / 100), 2)
+        gap = (my["total"] - sy["total"]) * 12
+        if my["total"] < sy["total"]:
+            _ms_m_cheaper.append(s)
+        if np_price < sy["total"]:
+            _ms_np_cheaper.append(s)
+        _ms_rows += (f"<tr><td>{s:,}</td><td>{money(my['total'])}<small>{html.escape(my['plan'])}</small></td>"
+                     f"<td>{money(np_price)}<small>{html.escape(mm['plan'])}, {_mx_np}% off</small></td>"
+                     f"<td>{money(sy['total'])}<small>{html.escape(sy['plan'])}</small></td>"
+                     f"<td>{('+' if gap > 0 else '−') + money(abs(gap))}</td></tr>")
+    _ms_all_s_cheaper = all(cost(_sx, s)["total"] < cost(_mx, s)["total"] for s in _ms_sizes)
+    _ms_c10 = cost(_mx, 10000)
+    _ms_s10 = cost(_sx, 10000)
+    _ms_sfirst = _sx["plans"][0]
+    _ms_mover = cost(_mx, _mx_free + 1)
+    _ms_qa = [
+        ("Is systeme.io cheaper than MailerLite?",
+         (f"For a free newsletter, systeme.io costs less than MailerLite at every list size we compared ({_ms_sizes[0]:,} to {_mx_top:,}), on yearly billing. "
+          if not _ms_m_cheaper and _ms_all_s_cheaper else
+          f"MailerLite is cheaper at {', '.join(f'{x:,}' for x in _ms_m_cheaper)} subscribers; systeme.io at the other sizes we compared. ")
+         + f"At 10,000 subscribers, MailerLite {_ms_c10['plan']} is {money(_ms_c10['total'])}/month billed yearly and systeme.io {_ms_s10['plan']} is {money(_ms_s10['total'])}/month. "
+         f"systeme.io counts contacts (everyone on your list), and its plans also include funnels, courses and checkout, while MailerLite is an email marketing tool, so compare features before choosing on price."),
+        ("Which free plan holds more subscribers, MailerLite or systeme.io?",
+         f"systeme.io. Its free plan holds up to {_sx_free:,} contacts; MailerLite's holds up to {_mx_free:,} subscribers. MailerLite: {_mx['free_plan']['summary']} systeme.io: {_sx['free_plan']['summary']}"),
+        ("What does MailerLite cost once I pass its free plan?",
+         f"Just above {_mx_free:,} subscribers, MailerLite's cheapest option is {_ms_mover['plan']} at {money(_ms_mover['total'])}/month billed yearly. "
+         f"systeme.io stays free up to {_sx_free:,} contacts, then {_ms_sfirst['name']} is {money(_ms_sfirst['tiers'][0][1])}/month billed yearly ({money(_ms_sfirst['tiers'][0][2])} month to month) for up to {_ms_sfirst['tiers'][0][0]:,} contacts."),
+        ("Does MailerLite's nonprofit discount make it cheaper than systeme.io?",
+         f"MailerLite gives nonprofits {_mx_np}% off its paid plans, instead of the {_mx_ap}% annual discount (it applies one discount at a time). "
+         + (f"In our comparison that makes MailerLite cheaper only at {', '.join(f'{x:,}' for x in _ms_np_cheaper)} subscribers." if _ms_np_cheaper else
+            f"In our comparison ({_ms_sizes[0]:,} to {_mx_top:,} subscribers), MailerLite still costs more than systeme.io's cheapest option at every list size, even with that discount.")),
+        ("Can I charge for a newsletter on either free plan?",
+         f"systeme.io's free plan allows paid subscriptions, and systeme.io takes a {_sx['fee_model']['pct']:g}% transaction fee (payment processor fees still apply). "
+         "MailerLite's paid-newsletter costs aren't in our data yet, so this page compares free newsletters only."),
+    ]
+    _ms_extra = f"""
+<h2>What the difference adds up to in a year</h2>
+<p>Cheapest option on each platform for a free newsletter. The last column is how much more (+) or less (−) MailerLite costs over 12 months on yearly billing. The nonprofit column uses MailerLite's {_mx_np}% nonprofit discount.</p>
+<div class="scroll"><table class="grid-table"><thead><tr><th>Subscribers</th><th>{platform_link(_mx)}<br><small>yearly billing</small></th><th>MailerLite<br><small>nonprofit price</small></th><th>{platform_link(_sx)}<br><small>yearly billing</small></th><th>MailerLite vs systeme.io<br><small>per year</small></th></tr></thead><tbody>{_ms_rows}</tbody></table></div>
+<p class="fine">Monthly equivalents. Nonprofit prices are {_mx_np}% off MailerLite's month-to-month price, because MailerLite applies only one discount at a time and {_mx_np}% is the higher one; MailerLite's page doesn't say whether the nonprofit price is billed monthly or yearly. systeme.io's largest plan, {html.escape(_sx_unl['name'])}, has no contact cap in our data. More on MailerLite's discounts: <a href="mailerlite-discount.html">MailerLite discount and promo codes</a>.</p>
+<h2>MailerLite vs systeme.io cost FAQ</h2>
+""" + "".join(f"<h3>{html.escape(q)}</h3>\n<p>{html.escape(a)}</p>\n" for q, a in _ms_qa) + f"""
+<h2>What the numbers leave out</h2>
+<ul>
+<li>systeme.io prices by contacts (everyone on your list); MailerLite prices by subscribers. This page treats the two numbers as the same.</li>
+<li>systeme.io's plans include funnels, courses and checkout; MailerLite focuses on email marketing, with extra features on Power. What each plan includes is on <a href="{html.escape(_mx['pricing_url'])}" rel="noopener" target="_blank">MailerLite's</a> and <a href="{html.escape(_sx['pricing_url'])}" rel="noopener" target="_blank">systeme.io's</a> pricing pages.</li>
+</ul>
+"""
+    pair_page("mailerlite", "systemeio", "mailerlite-vs-systemeio-cost.html",
+              _ms_sizes,
+              [("mailerlite", "Comfort"), ("mailerlite", "Power")] + [("systemeio", pl["name"]) for pl in _sx["plans"]],
+              f"MailerLite prices in subscriber tiers, from a free plan for up to {_mx_free:,} subscribers up to {_mx_top:,} in our data. systeme.io has a free plan for up to {_sx_free:,} contacts and {len(_sx['plans'])} flat-price plans, the largest with no contact cap. This page puts their published prices side by side.",
+              [f"<strong>Large lists:</strong> MailerLite Comfort rises to {money(_mx_comfort['tiers'][-1][1])}/month billed yearly at {_mx_top:,} subscribers; systeme.io {html.escape(_sx_unl['name'])} stays at {money(_sx_unl['tiers'][0][1])}/month billed yearly.",
+               f"<strong>Discounts:</strong> MailerLite takes {_mx_ap}% off for yearly billing, or {_mx_np}% for nonprofits (one discount at a time). systeme.io yearly prices are calculated from its \"2 months free\" offer."],
+              title="MailerLite vs systeme.io Pricing Compared at Every List Size (" + DATA["verified_on"][:4] + ")",
+              desc=f"MailerLite vs systeme.io prices from 1,000 to {_mx_top:,} subscribers: free plans ({_mx_free:,} vs {_sx_free:,}), yearly and monthly prices, the cost gap per year and MailerLite's {_mx_np}% nonprofit price. Verified {DATA['verified_on']}.",
+              extra_html=_ms_extra, jsonld=_faq_ld(_ms_qa))
 
     # ---- single-platform pricing pages (all numbers from platforms.json)
     def tier_price(plan, s, idx):
