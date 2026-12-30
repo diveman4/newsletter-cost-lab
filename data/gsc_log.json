@@ -298,7 +298,13 @@
       "clicks": [],
       "note": "Dashboard still shows 'No data received' (logged in as TA). Consistent with 0 search clicks in the last 7 days."
     },
-    "indexing_requested": [],
+    "indexing_requested": [
+      {
+        "url": "/mailerlite-vs-systemeio-cost.html",
+        "date": "2026-12-30",
+        "by": "Claude"
+      }
+    ],
     "actions": [
       "Week vs last week (7d): impressions 220 -> 337 (+53%), avg position 32.5 -> 41.2 (more impressions for head terms ranking 55-70, e.g. 'mailerlite pricing' 53, 'systeme.io pricing' 46, 'systeme io pricing' 34), clicks 0 -> 0, queries 30 -> 32. 28d: 1,190 -> 1,240 impressions, still 1 click. Indexed pages 22 -> 23 (/mailerlite-discount.html).",
       "Prices re-checked 2026-12-26 in the built-in browser: Kit (all 44 slider steps to 400,000, annual and monthly), beehiiv (all 11 steps, yearly and monthly), MailerLite (29 sizes to 200,000, yearly and monthly), Ghost(Pro) (full Alpine price list + displayed 1,000-member step), systeme.io (monthly and annual totals), Buttondown (every slider step), EmailOctopus (its live price list pricing.md, all 44 USD tiers), Substack (90% to the writer = 10% fee). No changes. beehiiv referral offer (14-day trial + 20% off 3 months, up to 60% commission) and 'saves up to 20%' unchanged; MailerLite 10% yearly / 30% nonprofit unchanged, no promo code shown.",
@@ -308,7 +314,8 @@
       "Long-tail: MailerLite is the biggest query cluster (mailerlite pricing / pricing plans / plans / cost / free plan / pricing comparison / how much does mailerlite cost / deal: ~86 impressions, all pos 56-71) and /mailerlite-pricing.html is a high-impression page ranking worse than 40. Added two sections built only from platforms.json: 'MailerLite pricing comparison: every platform at the same list size' (cheapest plan on all 7 non-Substack platforms at 1,000-50,000, sorted by price at 10,000, where MailerLite is 5th of 7) and 'Comfort or Power: what the upgrade costs' (yearly and monthly gap at 1,000-200,000: +$18 to +$270/month). Title and description unchanged. FAQ already answers 'Is MailerLite free?' and the cost-by-size questions.",
       "No new page this week: no query points to a topic the site doesn't cover, and the last two-platform pages are still 'crawled - not indexed', so another pair page would likely be thin for Google.",
       "2026-12-26: published and confirmed live in the built-in browser (footer verified_on 2026-12-26; /mailerlite-pricing.html 200 with the new sections; sitemap.xml 200).",
-      "Indexing: no requests this run. No new page; every unindexed sitemap page already had a request within the last 28 days (latest 12-02 to 12-24), and changed pages (mailerlite-pricing) are already indexed."
+      "Indexing: no requests this run. No new page; every unindexed sitemap page already had a request within the last 28 days (latest 12-02 to 12-24), and changed pages (mailerlite-pricing) are already indexed.",
+      "2026-12-30 mid-week run: Search Console 7d (12-22 to 12-28): 0 clicks, 288 impressions, avg position 44.3, 39 queries. No query at position 20 or better (best: 'systeme io tarif' 51, 'is beehiiv free' 51), so no title rewrites. Pages report: 25 indexed (was 23; /kit-vs-systemeio-cost.html and /ghost-vs-beehiiv-cost.html now indexed after their 12-24 requests; kit-vs-systemeio already shows 2 impressions at position 8.5), 4 'Crawled - currently not indexed': ghost-vs-kit, beehiiv-vs-systemeio, kit-vs-substack, substack-vs-beehiiv (all requested 12-05 to 12-10, so not re-requested). GoatCounter: still 'No data received' (script present on live pages). New page /mailerlite-vs-systemeio-cost.html: MailerLite (biggest query cluster) and systeme.io (second) had no side-by-side page; built only from platforms.json, with a yearly cost-gap table, MailerLite's 30% nonprofit price and a FAQ (FAQPage markup). Linked from home and the comparison lists (MailerLite and systeme.io pricing pages' Related lists). Substack vs Ghost skipped (substack-fees.html already covers it). Published, confirmed 200 live, indexing requested."
     ]
   },
   {
