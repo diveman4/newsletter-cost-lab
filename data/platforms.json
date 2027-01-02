@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-12-26",
+  "verified_on": "2027-01-02",
   "currency": "USD",
   "notes": "Prices are the monthly amount shown on each vendor's public pricing page. 'annual' = monthly equivalent when billed yearly; 'monthly' = billed month-to-month. A tier value applies up to that subscriber count. null = not offered / not verified.",
   "processing": {
@@ -248,6 +248,180 @@
               1916,
               2299
             ]
+          ],
+          "annual_totals": [
+            [
+              1000,
+              390
+            ],
+            [
+              3000,
+              590
+            ],
+            [
+              5000,
+              890
+            ],
+            [
+              8000,
+              1190
+            ],
+            [
+              10000,
+              1390
+            ],
+            [
+              15000,
+              1690
+            ],
+            [
+              20000,
+              1890
+            ],
+            [
+              25000,
+              1990
+            ],
+            [
+              35000,
+              2590
+            ],
+            [
+              45000,
+              3190
+            ],
+            [
+              55000,
+              3790
+            ],
+            [
+              65000,
+              4390
+            ],
+            [
+              75000,
+              4990
+            ],
+            [
+              85000,
+              5590
+            ],
+            [
+              95000,
+              6190
+            ],
+            [
+              105000,
+              6790
+            ],
+            [
+              115000,
+              7390
+            ],
+            [
+              125000,
+              7990
+            ],
+            [
+              135000,
+              8590
+            ],
+            [
+              145000,
+              9190
+            ],
+            [
+              155000,
+              9790
+            ],
+            [
+              165000,
+              10390
+            ],
+            [
+              175000,
+              10990
+            ],
+            [
+              185000,
+              11590
+            ],
+            [
+              195000,
+              12190
+            ],
+            [
+              205000,
+              12790
+            ],
+            [
+              215000,
+              13390
+            ],
+            [
+              225000,
+              13990
+            ],
+            [
+              235000,
+              14590
+            ],
+            [
+              245000,
+              15190
+            ],
+            [
+              255000,
+              15790
+            ],
+            [
+              265000,
+              16390
+            ],
+            [
+              275000,
+              16990
+            ],
+            [
+              285000,
+              17590
+            ],
+            [
+              295000,
+              18190
+            ],
+            [
+              305000,
+              18790
+            ],
+            [
+              315000,
+              19390
+            ],
+            [
+              325000,
+              19990
+            ],
+            [
+              335000,
+              20590
+            ],
+            [
+              345000,
+              21190
+            ],
+            [
+              355000,
+              21790
+            ],
+            [
+              365000,
+              22390
+            ],
+            [
+              400000,
+              22990
+            ]
           ]
         },
         {
@@ -470,12 +644,200 @@
               2166,
               2599
             ]
+          ],
+          "annual_totals": [
+            [
+              1000,
+              790
+            ],
+            [
+              3000,
+              990
+            ],
+            [
+              5000,
+              1390
+            ],
+            [
+              8000,
+              1690
+            ],
+            [
+              10000,
+              1890
+            ],
+            [
+              15000,
+              2490
+            ],
+            [
+              20000,
+              2690
+            ],
+            [
+              25000,
+              2790
+            ],
+            [
+              35000,
+              3630
+            ],
+            [
+              45000,
+              4470
+            ],
+            [
+              55000,
+              5190
+            ],
+            [
+              65000,
+              5910
+            ],
+            [
+              75000,
+              6630
+            ],
+            [
+              85000,
+              7350
+            ],
+            [
+              95000,
+              8070
+            ],
+            [
+              105000,
+              8790
+            ],
+            [
+              115000,
+              9390
+            ],
+            [
+              125000,
+              9990
+            ],
+            [
+              135000,
+              10590
+            ],
+            [
+              145000,
+              11190
+            ],
+            [
+              155000,
+              11790
+            ],
+            [
+              165000,
+              12390
+            ],
+            [
+              175000,
+              12990
+            ],
+            [
+              185000,
+              13590
+            ],
+            [
+              195000,
+              14190
+            ],
+            [
+              205000,
+              15790
+            ],
+            [
+              215000,
+              16390
+            ],
+            [
+              225000,
+              16990
+            ],
+            [
+              235000,
+              17590
+            ],
+            [
+              245000,
+              18190
+            ],
+            [
+              255000,
+              18790
+            ],
+            [
+              265000,
+              19390
+            ],
+            [
+              275000,
+              19990
+            ],
+            [
+              285000,
+              20590
+            ],
+            [
+              295000,
+              21190
+            ],
+            [
+              305000,
+              21790
+            ],
+            [
+              315000,
+              22390
+            ],
+            [
+              325000,
+              22990
+            ],
+            [
+              335000,
+              23590
+            ],
+            [
+              345000,
+              24190
+            ],
+            [
+              355000,
+              24790
+            ],
+            [
+              365000,
+              25390
+            ],
+            [
+              400000,
+              25990
+            ]
           ]
         }
       ],
       "affiliate_program": {
         "summary": "50% of payments for a referral's first 12 months. Refer 10+ paying customers in a year to also earn 10% recurring for as long as they stay. Runs on PartnerStack.",
         "source": "https://kit.com/affiliate"
+      },
+      "discounts": {
+        "annual_pct_claim": 17,
+        "annual_text": "Annual—save 17%",
+        "annual_rule": "On every slider step, Kit's yearly total equals 10 times the month-to-month price (for example Creator at 1,000 subscribers: $390 billed annually vs $39/month, 'Save $78 per year'). The per-month yearly prices in our tables are Kit's displayed, rounded figures.",
+        "trial_days": 14,
+        "trial_text": "Your free trial is 14-days for the Creator and Pro Plan—no credit card required to start. Once your trial is over, you'll need to add a credit card to continue using your Creator or Pro Plan.",
+        "refund_days": 30,
+        "refund_text": "Whether you're on a monthly or an annual plan, we can give you a refund as long as you're within the first 30 days of the date you signed up for your account.",
+        "promo_code_shown": false,
+        "pro_first_year_offer_shown": false,
+        "note": "No coupon or promo code, and no first-year Pro discount, was shown on Kit's pricing page on 2027-01-02.",
+        "source": "https://kit.com/pricing",
+        "verified_on": "2027-01-02"
       }
     },
     {
@@ -613,13 +975,24 @@
         "discount_months": 3,
         "trial_days": 14,
         "source": "https://www.beehiiv.com/partners",
-        "verified_on": "2026-12-26",
+        "verified_on": "2027-01-02",
         "note": "beehiiv's partner page does not say whether the 20% also applies to yearly billing."
       },
       "yearly_saving_claim": {
         "text": "Yearly billing saves up to 20% compared with paying month to month.",
         "source": "https://www.beehiiv.com/pricing",
-        "verified_on": "2026-12-26"
+        "verified_on": "2027-01-02"
+      },
+      "plans_listed": {
+        "names": [
+          "Free",
+          "Lite",
+          "Pro",
+          "Enterprise"
+        ],
+        "note": "Plans named on beehiiv's pricing page; Enterprise is custom-priced (contact sales).",
+        "source": "https://www.beehiiv.com/pricing",
+        "verified_on": "2027-01-02"
       }
     },
     {
@@ -954,7 +1327,7 @@
         "promo_code_shown": false,
         "note": "A 26% discount code for annual plans was shown on MailerLite's pricing page until at least 2026-12-12; it was no longer shown on 2026-12-19.",
         "source": "https://www.mailerlite.com/pricing",
-        "verified_on": "2026-12-26"
+        "verified_on": "2027-01-02"
       }
     },
     {
@@ -1465,6 +1838,14 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2027-01-02",
+      "changes": [
+        "Re-checked all prices; no changes. Kit (all slider steps to 400,000), beehiiv, MailerLite (up to 200,000), Ghost(Pro), Substack, systeme.io, Buttondown and EmailOctopus (up to 500,000) checked on yearly and month-to-month billing; free-plan limits, beehiiv's partner offer and yearly-saving statement, and MailerLite's 10% yearly and 30% nonprofit discounts unchanged.",
+        "Kit: recorded the yearly totals Kit shows for each list size (for example Creator at 1,000 subscribers: $390 billed annually, 'Save $78 per year'), its 'Annual—save 17%' label, its 14-day free trial of Creator and Pro (no credit card required) and its 30-day refund policy, for the new Kit discount page. No coupon code or first-year Pro discount was shown.",
+        "beehiiv: recorded the plan names on its pricing page (Free, Lite, Pro and a custom-priced Enterprise plan; no plan called 'Scale') for a new FAQ answer on the beehiiv pricing page."
+      ]
+    },
     {
       "date": "2026-12-26",
       "changes": [

@@ -314,6 +314,7 @@ def build(base):
 <h2>Price guides</h2>
 <ul>
 <li><a href="kit-pricing.html">Kit pricing explained</a>: every plan and list size, yearly vs monthly</li>
+<li><a href="kit-discount.html">Kit (ConvertKit) discount, coupon and free trial</a>: what annual billing and the 14-day trial actually save</li>
 <li><a href="beehiiv-pricing.html">beehiiv pricing explained</a>: Free, Lite and Pro at every list size</li>
 <li><a href="beehiiv-discount.html">beehiiv discount and promo codes</a>: what actually lowers the price</li>
 <li><a href="mailerlite-pricing.html">MailerLite pricing explained</a>: Free, Comfort and Power at every list size</li>
@@ -1182,7 +1183,7 @@ def build(base):
                 best = (q, c)
         return best
 
-    def pricing_page(pid, fname, extra_note="", size_labels=None, unit="subscribers", title=None, desc=None, extra_related="", faq=False, extra_html=""):
+    def pricing_page(pid, fname, extra_note="", size_labels=None, unit="subscribers", title=None, desc=None, extra_related="", faq=False, extra_html="", extra_faq=None):
         size_labels = size_labels or {}
         p = P[pid]
         fp = p["free_plan"]
@@ -1298,6 +1299,7 @@ def build(base):
                     ex = 8 * (fm["pct"] + pr["stripe_pct"]) / 100 + pr["stripe_fixed"]
                 qa.append((f"Does {p['name']} take a cut of paid newsletter revenue?",
                            fee_txt + f" Example: on one $8 monthly payment, that is about {money(ex)} in fees, so you keep about {money(8 - ex)}."))
+            qa.extend(extra_faq or [])
             faq_html = "<h2>" + html.escape(p["name"]) + " pricing FAQ</h2>\n" + "".join(
                 f'<h3>{html.escape(q)}</h3>\n<p>{html.escape(a)}</p>\n' for q, a in qa)
             faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
@@ -1342,14 +1344,33 @@ def build(base):
                       desc or f"{p['name']}{fm_name} pricing at every subscriber count: free plan limit, {plan_names} prices on yearly and monthly billing, and paid-newsletter fees. Verified {DATA['verified_on']}.", body, faq_ld))
 
     _yr = DATA["verified_on"][:4]
+    _kd = P["kit"].get("discounts") or {}
+    _k_faq = []
+    if _kd:
+        _kc = P["kit"]["plans"][0]
+        _kc1 = _kc["tiers"][0]
+        _kc1_tot = dict((n, t) for n, t in _kc.get("annual_totals", []))[_kc1[0]]
+        _k_faq = [
+            ("Does Kit (ConvertKit) have a free trial?",
+             f"Yes. Kit's pricing page offers a {_kd['trial_days']}-day free trial of the {' and '.join(pl['name'] for pl in P['kit']['plans'])} plans with no credit card required. When the trial ends you add a card to keep the paid plan, or stay on the free plan (up to {P['kit']['free_plan']['max_subscribers']:,} subscribers)."),
+            ("Is there a Kit discount or coupon code?",
+             f"{_kd['note']} The ways to pay less are annual billing (Kit labels it \"save {_kd['annual_pct_claim']}%\": {_kc['name']} at {_kc1[0]:,} subscribers is ${_kc1_tot:,} a year instead of {money(_kc1[2])} a month, saving ${_kc1[2] * 12 - _kc1_tot:,}) and the free plan. Details: Kit discount page on this site."),
+            ("Can I get a refund from Kit?",
+             f"Kit's pricing FAQ says it refunds monthly and annual plans within the first {_kd['refund_days']} days after you sign up."),
+        ]
     pricing_page("kit", "kit-pricing.html",
                  title=f"Kit Pricing & Plans {_yr} (formerly ConvertKit): Free, Creator and Pro at Every List Size",
-                 desc=f"How much Kit (ConvertKit) costs: free up to {P['kit']['free_plan']['max_subscribers']:,} subscribers, then " + "; ".join(f"{pl['name']} from {money(pl['tiers'][0][1])}/month billed yearly or {money(pl['tiers'][0][2])} billed monthly" for pl in P['kit']['plans']) + f", prices up to {max(t[0] for pl in P['kit']['plans'] for t in pl['tiers']):,} subscribers, and Kit's {P['kit']['fee_model']['pct']}% + ${P['kit']['fee_model']['fixed']:.2f} fee on payments. Verified {DATA['verified_on']}.", faq=True)
+                 desc=f"How much Kit (ConvertKit) costs: free up to {P['kit']['free_plan']['max_subscribers']:,} subscribers, then " + "; ".join(f"{pl['name']} from {money(pl['tiers'][0][1])}/month billed yearly or {money(pl['tiers'][0][2])} billed monthly" for pl in P['kit']['plans']) + f", prices up to {max(t[0] for pl in P['kit']['plans'] for t in pl['tiers']):,} subscribers, and Kit's {P['kit']['fee_model']['pct']}% + ${P['kit']['fee_model']['fixed']:.2f} fee on payments. Verified {DATA['verified_on']}.", faq=True,
+                 extra_faq=_k_faq, extra_related=('<li><a href="kit-discount.html">Kit (ConvertKit) discount, coupon and free trial: what actually lowers the price</a></li>\n' if _kd else ""))
     _bt = [t[0] for pl in P['beehiiv']['plans'] for t in pl['tiers']]
     pricing_page("beehiiv", "beehiiv-pricing.html",
                  title=f"beehiiv Pricing {_yr}: Free, Lite and Pro Plans and What Each Costs by List Size",
                  desc=f"How much beehiiv costs: free up to {P['beehiiv']['free_plan']['max_subscribers']:,} subscribers, then Lite and Pro prices from {min(_bt):,} to {max(_bt):,} subscribers on yearly and monthly billing, plus beehiiv's {P['beehiiv']['fee_model']['pct']:g}% cut on paid subscriptions. Verified {DATA['verified_on']}.",
-                 extra_related='<li><a href="beehiiv-discount.html">beehiiv discount and promo codes: what actually lowers the price</a></li>\n', faq=True)
+                 extra_related='<li><a href="beehiiv-discount.html">beehiiv discount and promo codes: what actually lowers the price</a></li>\n', faq=True,
+                 extra_faq=([("Does beehiiv have a Scale plan?",
+                              f"Not on beehiiv's current pricing page. When we checked on {P['beehiiv']['plans_listed']['verified_on']}, it listed {', '.join(P['beehiiv']['plans_listed']['names'][:-1])} and {P['beehiiv']['plans_listed']['names'][-1]}, with no plan called Scale. "
+                              + "If an older article mentions Scale, compare using today's plans: " + "; ".join(f"{pl['name']} starts at {money(pl['tiers'][0][1])}/month billed yearly ({money(pl['tiers'][0][2])} month to month) for up to {pl['tiers'][0][0]:,} subscribers" for pl in P['beehiiv']['plans']) + ".")]
+                            if P['beehiiv'].get('plans_listed') else None))
     _ml = P["mailerlite"]
     _ml_top = max(t[0] for pl in _ml["plans"] for t in pl["tiers"])
     # MailerLite extras (queries "mailerlite pricing comparison", "mailerlite pricing plans", "mailerlite plans"):
@@ -1492,6 +1513,8 @@ def build(base):
 <ul>
 <li><a href="beehiiv-pricing.html">beehiiv pricing explained</a>: Free, Lite and Pro at every list size</li>
 {"".join(f'<li><a href="{f}">{html.escape(t)} cost compared</a></li>' for f, t in COMPARISONS if "beehiiv" in f)}
+<li><a href="mailerlite-discount.html">MailerLite discount and promo codes</a></li>
+<li><a href="kit-discount.html">Kit (ConvertKit) discount, coupon and free trial</a></li>
 <li><a href="free-plans.html">Free plans compared</a></li>
 <li><a href="changelog.html">Price change log</a></li>
 </ul>
@@ -1569,6 +1592,7 @@ def build(base):
 <li><a href="mailerlite-pricing.html">MailerLite pricing explained</a>: Free, Comfort and Power at every list size</li>
 {"".join(f'<li><a href="{f}">{html.escape(t)} cost compared</a></li>' for f, t in COMPARISONS if "mailerlite" in f)}
 <li><a href="beehiiv-discount.html">beehiiv discount and promo codes</a></li>
+<li><a href="kit-discount.html">Kit (ConvertKit) discount, coupon and free trial</a></li>
 <li><a href="free-plans.html">Free plans compared</a></li>
 <li><a href="changelog.html">Price change log</a></li>
 </ul>
@@ -1576,6 +1600,96 @@ def build(base):
 """
         pages.append(("mailerlite-discount.html", f"MailerLite Discount and Promo Codes ({DATA['verified_on'][:4]}): {_ap}% Yearly, {_np}% Nonprofit, and What Each Saves",
                       f"No MailerLite promo code was shown on its pricing page. What does save money: the free plan up to {_mlf:,} subscribers, {_ap}% off with annual billing and {_np}% off for nonprofits (one discount at a time), with the savings at each list size. Checked {_mld['verified_on']}.", body, _ml_faq_ld))
+
+    # ---- Kit discounts (numbers from platforms.json: kit tiers, annual_totals and kit.discounts)
+    _k = P["kit"]
+    _kdd = _k.get("discounts")
+    if _kdd:
+        _kf = _k["free_plan"]["max_subscribers"]
+        _k_tot = {pl["name"]: dict((n, t) for n, t in pl.get("annual_totals", [])) for pl in _k["plans"]}
+        def _k_rows(pl, sizes):
+            r = ""
+            for s_, y_, m_ in [t for t in pl["tiers"] if t[0] in sizes]:
+                tot = _k_tot[pl["name"]].get(s_)
+                if tot is None:
+                    continue
+                r += (f"<tr><td>{s_:,}</td><td>{money(m_)}</td><td>{money(m_ * 12)}</td><td>${tot:,}<small>{money(y_)}/mo</small></td>"
+                      f"<td>${m_ * 12 - tot:,}</td></tr>")
+            return r
+        _kcr, _kpr = _k["plans"][0], _k["plans"][1]
+        kc_rows = _k_rows(_kcr, (1000, 3000, 5000, 10000, 25000, 55000, 105000, 205000, 400000))
+        kp_rows = _k_rows(_kpr, (1000, 5000, 10000, 25000, 105000, 400000))
+        kc1 = _kcr["tiers"][0]
+        kc1_tot = _k_tot[_kcr["name"]][kc1[0]]
+        kc10 = next(t for t in _kcr["tiers"] if t[0] == 10000)
+        kc10_tot = _k_tot[_kcr["name"]][10000]
+        # after the free plan: first paid size above the free limit
+        _kn = cost(_k, _kf + 1)
+        _kn_m = cost(_k, _kf + 1, billing="monthly")
+        alt_rows = ""
+        for s_ in (1000, 5000, 10000, 15000, 25000, 50000, 100000):
+            c = cost(_k, s_)
+            o = cheapest_other(_k, s_)
+            if "total" in c and o:
+                alt_rows += f"<tr><td>{s_:,}</td><td>{money(c['total'])}<small>{html.escape(c['plan'])}</small></td><td>{html.escape(o[0]['name'])} {html.escape(o[1]['plan'])}: {money(o[1]['total'])}</td></tr>"
+        _plan_and = " and ".join(pl["name"] for pl in _k["plans"])
+        _k_faq = [
+            ("Is there a Kit (ConvertKit) coupon or promo code?",
+             f"{_kdd['note']} We only list offers shown on Kit's own pages. What does lower the price: the free plan (up to {_kf:,} subscribers), annual billing, and trying {_plan_and} free for {_kdd['trial_days']} days before paying."),
+            ("How much does Kit's annual billing save?",
+             f"Kit labels annual billing \"save {_kdd['annual_pct_claim']}%\". On its pricing page the yearly total is 10 months of the month-to-month price, so you get about two months free: {_kcr['name']} at {kc1[0]:,} subscribers is ${kc1_tot:,} a year instead of {money(kc1[2])} a month (${kc1[2] * 12:,} a year), saving ${kc1[2] * 12 - kc1_tot:,}; at {kc10[0]:,} subscribers it's ${kc10_tot:,} instead of ${kc10[2] * 12:,}, saving ${kc10[2] * 12 - kc10_tot:,}."),
+            ("Does Kit have a free trial?",
+             f"Yes. Kit's pricing FAQ says the free trial of {_plan_and} lasts {_kdd['trial_days']} days and needs no credit card to start. When it ends, you add a card to keep the paid plan or carry on with the free plan."),
+            ("Can I get a refund from Kit?",
+             f"Kit's pricing FAQ says it refunds monthly and annual plans within the first {_kdd['refund_days']} days after you sign up for your account."),
+            ("Is Kit free?",
+             f"Up to {_kf:,} subscribers. {_k['free_plan']['summary']} Above that, the cheapest plan is {_kn['plan']} at {money(_kn['total'])}/month billed yearly ({money(_kn_m['total'])} month to month)."
+             if "total" in _kn and "total" in _kn_m else f"Up to {_kf:,} subscribers. {_k['free_plan']['summary']}"),
+            ("Is ConvertKit the same as Kit?",
+             f"Yes. {_k['name']} was formerly called {_k['formerly']}; the prices on this page are from {_k['pricing_url'].replace('https://', '')}."),
+        ]
+        _k_faq_html = "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in _k_faq)
+        _k_faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _k_faq]}
+        body = f"""
+<h1>Kit (ConvertKit) discount, coupon and free trial: what actually lowers the price</h1>
+<p class="lede">Before you pay for Kit, here is every way to pay less that Kit's own pricing page showed when we checked on {html.escape(_kdd['verified_on'])}, and how much each one saves at your list size. Every price comes from Kit's <a href="{html.escape(_k['pricing_url'])}" rel="noopener" target="_blank">pricing page</a>.</p>
+{disclosure_box('')}
+<div class="answer"><p><strong>Is there a Kit discount code?</strong> Kit's pricing page showed no coupon or promo code when we checked. The ways to pay less are: stay on the free plan (up to {_kf:,} subscribers), pay yearly (Kit says &ldquo;save {_kdd['annual_pct_claim']}%&rdquo;, which works out to about two months free), and use the {_kdd['trial_days']}-day free trial of {_plan_and} before you commit. Kit also refunds monthly and annual plans within {_kdd['refund_days']} days of sign-up.</p></div>
+<h2>The short version</h2>
+<ul>
+<li><strong>Free plan:</strong> {html.escape(_k['free_plan']['summary'])} Under {_kf:,} subscribers the cheapest Kit is $0{", and you can still charge readers" if _k["free_plan"]["paid_subscriptions"] else ""}.</li>
+<li><strong>Annual billing:</strong> {_kcr['name']} at {kc1[0]:,} subscribers is ${kc1_tot:,} a year instead of {money(kc1[2])} a month; Kit shows &ldquo;Save ${kc1[2] * 12 - kc1_tot:,} per year&rdquo;.</li>
+<li><strong>Free trial:</strong> {_kdd['trial_days']} days of {_plan_and}, no credit card required to start.</li>
+<li><strong>Refunds:</strong> within the first {_kdd['refund_days']} days, on monthly or annual plans, according to Kit's pricing FAQ.</li>
+<li><strong>Promotions:</strong> Kit sometimes runs a first-year discount on Pro; none was shown when we checked. Coupon sites: we can't vouch for codes posted elsewhere.</li>
+</ul>
+<h2>What annual billing saves on Kit {html.escape(_kcr['name'])}</h2>
+<div class="scroll"><table class="grid-table"><thead><tr><th>Subscribers up to</th><th>Monthly price</th><th>12 months, month to month</th><th>Billed annually (per month)</th><th>Annual billing saves / year</th></tr></thead><tbody>{kc_rows}</tbody></table></div>
+<p class="fine">{html.escape(_kdd['annual_rule'])} Taxes not included. Every list size Kit lists, on both billings: <a href="kit-pricing.html">Kit pricing explained</a>.</p>
+<h2>Same numbers for Kit {html.escape(_kpr['name'])}</h2>
+<div class="scroll"><table class="grid-table"><thead><tr><th>Subscribers up to</th><th>Monthly price</th><th>12 months, month to month</th><th>Billed annually (per month)</th><th>Annual billing saves / year</th></tr></thead><tbody>{kp_rows}</tbody></table></div>
+<h2>Is Kit the cheapest option at your size?</h2>
+<p>A discount matters less than picking the right platform. For a free newsletter on yearly billing, here is Kit's cheapest option next to the cheapest plan on any other platform we track (Substack excluded):</p>
+<div class="scroll"><table class="grid-table"><thead><tr><th>Subscribers</th><th>{platform_link(_k)}</th><th>Cheapest elsewhere</th></tr></thead><tbody>{alt_rows}</tbody></table></div>
+<p class="fine">Plans differ in features, so the cheapest price isn't automatically the best fit. Kit charges {_k['fee_model']['pct']}% + ${_k['fee_model']['fixed']:.2f} per transaction on paid subscriptions; for paid newsletters, run your numbers in the <a href="index.html">cost calculator</a>.</p>
+{cta(_k, DATA['verified_on'])}
+<p class="fine">Our Kit links are affiliate links, marked *. We don't know of any extra discount through our link, and the prices on this page are Kit's published prices either way. If you'd rather not use our link, go to Kit's site directly.</p>
+<h2>Questions</h2>
+{_k_faq_html}
+<h2>Related</h2>
+<ul>
+<li><a href="kit-pricing.html">Kit pricing explained</a>: Free, Creator and Pro at every list size</li>
+{"".join(f'<li><a href="{f}">{html.escape(t)} cost compared</a></li>' for f, t in COMPARISONS if f != "substack-fees.html" and "kit" in f.replace("-cost.html", "").split("-vs-"))}
+<li><a href="beehiiv-discount.html">beehiiv discount and promo codes</a></li>
+<li><a href="mailerlite-discount.html">MailerLite discount and promo codes</a></li>
+<li><a href="free-plans.html">Free plans compared</a></li>
+<li><a href="changelog.html">Price change log</a></li>
+</ul>
+{test_section(_k) or "<p>We haven't run hands-on tests of Kit yet, so this page covers published prices and Kit's published offers only.</p>"}
+"""
+        pages.append(("kit-discount.html", f"Kit (ConvertKit) Discount, Coupon and Free Trial ({DATA['verified_on'][:4]}): What Actually Saves Money",
+                      f"No Kit coupon code was shown on Kit's pricing page. What does save money: the free plan up to {_kf:,} subscribers, annual billing (about two months free, e.g. ${kc1_tot:,} a year instead of {money(kc1[2])}/month) and the {_kdd['trial_days']}-day free trial, with the savings at each list size. Checked {_kdd['verified_on']}.", body, _k_faq_ld))
 
     # ---- cheapest at 10,000 subscribers
     def rank_rows(s, paid=0, price=0, billing="annual", include_substack=True):
