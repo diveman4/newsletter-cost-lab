@@ -310,7 +310,7 @@
       ],
       "not_indexed_note": "Same as the 2026-12-30 mid-week check (report dated 12-28). free-plans, the cheapest-* pages and /mailerlite-vs-systemeio-cost.html are in neither list yet. systemeio-pricing last crawled 12-16, so its 12-24 title change is still not picked up; mailerlite-pricing last crawled 12-15, so the 12-26 sections aren't either."
     },
-    "sitemap": "/sitemap.xml still 'Couldn't fetch' (取得できませんでした), 0 discovered pages, submitted 2026/12/26; /sitemap.txt (submitted 12-14) same.",
+    "sitemap": "/sitemap.xml still 'Couldn't fetch' (取得できませんでした), 0 discovered pages, submitted 2026/12/26; /sitemap.txt (submitted 12-14) same. Live sitemap.xml returns 200 with 38 URLs (checked in the built-in browser). Claude resubmitted sitemap.xml once on 2027-01-02; right after, submitted date 2027/01/02, status still 'Couldn't fetch'. sitemap.txt kept.",
     "goatcounter": {
       "visits_7d": 0,
       "top_pages": [],
@@ -318,7 +318,25 @@
       "clicks": [],
       "note": "Dashboard still shows 'No data received' (logged in as TA). Consistent with 0 search clicks."
     },
-    "indexing_requested": [],
+    "indexing_requested": [
+      {
+        "url": "/kit-discount.html",
+        "date": "2027-01-02",
+        "by": "Claude"
+      },
+      {
+        "url": "/substack-vs-beehiiv-cost.html",
+        "date": "2027-01-02",
+        "by": "Claude",
+        "note": "still 'Crawled - currently not indexed'; previous request 2026-12-05 (28 days ago)"
+      },
+      {
+        "url": "/cheapest-newsletter-platform-50000-subscribers.html",
+        "date": "2027-01-02",
+        "by": "Claude",
+        "note": "URL Inspection: 'URL is unknown to Google'; previous request 2026-12-02"
+      }
+    ],
     "actions": [
       "Week vs last week (7d): impressions 337 -> 249 (-26%; the holiday week 12-25 to 12-31), avg position 41.2 -> 46.1, clicks 0 -> 0, queries 32 -> 39. 28d: 1,240 -> 1,110 impressions, still 1 click (kit-pricing). Indexed pages 23 -> 25 (kit-vs-systemeio and ghost-vs-beehiiv, after their 12-24 requests).",
       "Prices re-checked 2027-01-02 in the built-in browser: Kit (all 44 slider steps to 400,000, annual and monthly, plus the yearly totals), beehiiv (all 11 steps, yearly and monthly), MailerLite (29 sizes to 200,000, yearly and monthly), Ghost(Pro) (full Alpine price list + displayed 1,000-member step), systeme.io (monthly and annual totals), Buttondown (every slider step), EmailOctopus (live price list pricing.md, all 44 USD tiers), Substack (10% / 90% to the writer). No changes. beehiiv partner offer and 'saves up to 20%' unchanged; MailerLite 10% yearly / 30% nonprofit unchanged, no promo code; systeme.io affiliate 60% lifetime unchanged.",
@@ -327,7 +345,9 @@
       "Finding: 'mailerlite discount' (14 impressions, pos 71.4) and 'mailerlite discount code' are served by /mailerlite-pricing.html, not /mailerlite-discount.html (indexed 12-19). Left mailerlite-pricing alone this week (changed 12-26); added links to the MailerLite discount page from the new Kit discount page and the beehiiv discount page.",
       "New page /kit-discount.html: Kit/ConvertKit queries are the second-largest cluster (convertkit pricing 8, kit pricing 3, convertkit free trial, convertkit trial, convertkit price, convertkit plans, kit subscription, kit.com pricing... ~20 impressions, pos 58-82), discount queries have demand ('mailerlite discount' was #3 this week), and kit-pricing is the only page with a click. Built only from platforms.json: Kit's yearly totals (10x the month-to-month price; 'save 17%'), 14-day trial, 30-day refund, no coupon shown, and the cheapest alternative at each size. FAQ with FAQPage markup. Linked from home, kit-pricing Related, beehiiv-discount and mailerlite-discount.",
       "kit-pricing FAQ: added 'Does Kit (ConvertKit) have a free trial?', 'Is there a Kit discount or coupon code?' and 'Can I get a refund from Kit?' (for 'convertkit free trial' / 'convertkit trial'); title and description unchanged.",
-      "beehiiv-pricing FAQ: added 'Does beehiiv have a Scale plan?' (query 'beehiiv scale plan'; beehiiv's page lists Free, Lite, Pro, Enterprise); title unchanged. beehiiv cluster this week: beehiiv pricing 20 (pos 53), plans 2, free plan 1, scale plan 1, cost 1, 'beehiv pricing' pos 26."
+      "beehiiv-pricing FAQ: added 'Does beehiiv have a Scale plan?' (query 'beehiiv scale plan'; beehiiv's page lists Free, Lite, Pro, Enterprise); title unchanged. beehiiv cluster this week: beehiiv pricing 20 (pos 53), plans 2, free plan 1, scale plan 1, cost 1, 'beehiv pricing' pos 26.",
+      "2027-01-02: published and confirmed live in the built-in browser (home, kit-discount, kit-pricing, beehiiv-pricing all 200 with verified_on 2027-01-02; sitemap.xml 200, 38 URLs).",
+      "Indexing: requested /kit-discount.html (new), /substack-vs-beehiiv-cost.html and /cheapest-newsletter-platform-50000-subscribers.html (not indexed, last request 28+ days ago); all three confirmed 'インデックス登録をリクエスト済み'. Not re-requested (requested within 28 days): kit-vs-substack (12-06), ghost-vs-kit and beehiiv-vs-systemeio (12-10), cheapest-1000/5000/25000/100000 (12-16), free-plans and cheapest-10000 (12-24), mailerlite-vs-systemeio (12-30). Sitemap.xml resubmitted once."
     ]
   },
   {
