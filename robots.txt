@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://diveman4.github.io/newsletter-cost-lab/sitemap.xml
+Sitemap: https://diveman4.github.io/newsletter-cost-lab/sitemap.txt
